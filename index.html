@@ -1352,7 +1352,8 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       if(cakeGalleryMode==='patisserie'){
         const d=PATISSERIE_GALLERY[lang]||PATISSERIE_GALLERY.lb;
         const mousseSet=new Set(PATISSERIE_MOUSSE_INDICES);
-        const baseItems=d.items.map((x,n)=>({x,n})).filter(o=>!mousseSet.has(o.n)).map(o=>'<article class="gallery-item"><a href="'+PATISSERIE_IMAGES[o.n]+'" target="_blank" rel="noopener"><img src="'+PATISSERIE_IMAGES[o.n]+'" alt="'+o.x[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+o.x[0]+'</h4></div></article>').join('');
+        const speckgromperIndex=PATISSERIE_IMAGES.indexOf('images/produkte/kokoskugel-nachtrag.webp');
+        const baseItems=d.items.map((x,n)=>({x,n})).filter(o=>!mousseSet.has(o.n)).sort((a,b)=>Number(b.n===speckgromperIndex)-Number(a.n===speckgromperIndex)).map(o=>'<article class="gallery-item"><a href="'+PATISSERIE_IMAGES[o.n]+'" target="_blank" rel="noopener"><img src="'+PATISSERIE_IMAGES[o.n]+'" alt="'+o.x[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+o.x[0]+'</h4></div></article>').join('');
         const cakeData=CAKE_GALLERY[lang]||CAKE_GALLERY.lb;
         const extraItems=PATISSERIE_EXTRA_CAKE_INDICES.map(n=>{const x=cakeData.items[n];const title=(CAKE_TITLE_OVERRIDES[lang]||{})[n]||x[0];return '<article class="gallery-item"><a href="'+CAKE_IMAGES[n]+'" target="_blank" rel="noopener"><img src="'+CAKE_IMAGES[n]+'" alt="'+title+'" loading="lazy"></a><div class="gallery-copy"><h4>'+title+'</h4></div></article>'}).join('');
         g.innerHTML=baseItems+extraItems;
