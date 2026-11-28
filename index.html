@@ -2096,6 +2096,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[FIGURES_FRUIT_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved cap-shaped birthday cake photograph.
+    const CAP_HARDCORE_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-cap-hardcore-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(CAP_HARDCORE_BIRTHDAY_INDEX);
+    const CAP_HARDCORE_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch a Form vun enger Cap','Eng individuell gestalt Gebuertsdagstaart a Form vun enger schwaarzer Cap mat feinen Detailer, „Hardcore“-Motiv an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte in Cap-Form','Individuell gestaltete Geburtstagstorte in Form einer schwarzen Baseballcap mit detailreicher Verzierung, „Hardcore“-Motiv und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire en forme de casquette','Gâteau personnalisé en forme de casquette noire, avec finitions détaillées, motif « Hardcore » et inscription personnalisée.'],
+      pt:['Bolo de aniversário em forma de boné','Bolo personalizado em forma de boné preto, com acabamento detalhado, motivo « Hardcore » e inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(CAP_HARDCORE_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[CAP_HARDCORE_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
