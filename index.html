@@ -2039,6 +2039,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[FRUIT_CHOC_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved Minnie birthday cake photograph.
+    const MINNIE_CHOC_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-minnie-schokolade-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(MINNIE_CHOC_BIRTHDAY_INDEX);
+    const MINNIE_CHOC_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mam Minnie-Motiv','Eng rechteckeg Gebuertsdagstaart mat Schockelasglasur, enger Minnie-Figur, feiner Schockeladekoratioun an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit Minnie-Motiv','Rechteckige Geburtstagstorte mit Schokoladenglasur, Minnie-Figur, feiner Schokoladendekoration und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire sur le thème de Minnie','Gâteau rectangulaire avec glaçage au chocolat, figurine Minnie, délicats décors en chocolat et inscription personnalisée.'],
+      pt:['Bolo de aniversário com tema da Minnie','Bolo retangular com cobertura de chocolate, figura da Minnie, delicada decoração de chocolate e inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(MINNIE_CHOC_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[MINNIE_CHOC_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
