@@ -2011,6 +2011,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[MACARON_60_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved birthday cake photo with original colors.
+    const OLDTIMER_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-oldtimer-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(OLDTIMER_BIRTHDAY_INDEX);
+    const OLDTIMER_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mat Oldtimer-Motiv','Eng individuell dekoréiert Gebuertsdagstaart mat engem klasseschen Oldtimer, roude Rousen, Schockeladekoratioun an engem elegante „Happy Birthday“-Schrëftzuch.'],
+      de:['Geburtstagstorte mit Oldtimer-Motiv','Individuell dekorierte Geburtstagstorte mit klassischem Oldtimer, roten Rosen, Schokoladendekoration und elegantem „Happy Birthday“-Schriftzug.'],
+      fr:['Gâteau d’anniversaire sur le thème des voitures anciennes','Gâteau personnalisé décoré d’une voiture de collection, de roses rouges, de décorations en chocolat et d’une élégante inscription « Happy Birthday ».'],
+      pt:['Bolo de aniversário com tema de automóvel clássico','Bolo personalizado decorado com um automóvel clássico, rosas vermelhas, decoração de chocolate e uma elegante inscrição « Happy Birthday ».']
+    };
+    for(const [language,item] of Object.entries(OLDTIMER_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[OLDTIMER_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
