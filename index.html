@@ -2067,6 +2067,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[TRACTOR_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved dinosaur birthday cake photograph with original colors.
+    const DINO_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-dinosaurier-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(DINO_BIRTHDAY_INDEX);
+    const DINO_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mam Dinosaurier-Motiv','Eng individuell dekoréiert Gebuertsdagstaart mat engem gréngen Dinosaurier, feiner Schockeladekoratioun, enger Rous an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit Dinosaurier-Motiv','Individuell dekorierte Geburtstagstorte mit grünem Dinosaurier, feiner Schokoladendekoration, einer Rose und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire sur le thème du dinosaure','Gâteau d’anniversaire personnalisé décoré d’un dinosaure vert, de fines décorations en chocolat, d’une rose et d’une inscription personnalisée.'],
+      pt:['Bolo de aniversário com tema de dinossauro','Bolo de aniversário personalizado decorado com um dinossauro verde, delicada decoração de chocolate, uma rosa e uma inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(DINO_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[DINO_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
