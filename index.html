@@ -461,7 +461,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
   <div class="modal gallery-modal" id="breadGalleryModal" role="dialog" aria-modal="true" aria-label="Brout & Baguetten">
     <div class="gallery-card">
       <div class="gallery-top">
-        <div><h3 id="breadGalleryTitle">Brout & Baguetten</h3><p id="breadGalleryIntro">Ausgewielte Brout-Spezialitéiten aus eiser Backstuff.</p><div class="gallery-tabs" id="breadGalleryTabs"><button class="gallery-tab active" type="button" data-bread-mode="kasten">Kastenbrout</button><button class="gallery-tab" type="button" data-bread-mode="brot">Brout</button><button class="gallery-tab" type="button" data-bread-mode="broetchen">Bréidercher / Baguetten</button></div></div>
+        <div><h3 id="breadGalleryTitle">Brout & Baguetten</h3><p id="breadGalleryIntro">Ausgewielte Brout-Spezialitéiten aus eiser Backstuff.</p><div class="gallery-tabs" id="breadGalleryTabs"><button class="gallery-tab" type="button" data-bread-mode="kasten">Kastenbrout</button><button class="gallery-tab active" type="button" data-bread-mode="brot">Brout</button><button class="gallery-tab" type="button" data-bread-mode="broetchen">Bréidercher / Baguetten</button></div></div>
         <div class="gallery-actions">
           <div class="gallery-lang" aria-label="Sprooch / Sprache / Langue / Idioma">
             <button type="button" data-lang="lb" aria-label="Lëtzebuergesch">LU</button>
@@ -729,7 +729,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         ["Krësch",""],
         ["Baguette Français",""],
         ["Siwekorn-Baguette",""],
-        ["Roggensauerdeeg",""]
+        ["Roggensauerdeeg",""],
       
       
         ["Müsli Brötchen",""]
@@ -756,7 +756,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         ["Krësch",""],
         ["Baguette Français",""],
         ["Siebenkorn-Baguette",""],
-        ["Roggensauerteig",""]
+        ["Roggensauerteig",""],
       
       
         ["Müsli Brötchen",""]
@@ -783,7 +783,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         ["Krësch",""],
         ["Baguette française",""],
         ["Baguette aux sept céréales",""],
-        ["Pain de seigle au levain",""]
+        ["Pain de seigle au levain",""],
       
       
         ["Müsli Brötchen",""]
@@ -810,17 +810,17 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         ["Krësch",""],
         ["Baguete francesa",""],
         ["Baguete de sete cereais",""],
-        ["Pão de centeio de massa-mãe",""]
+        ["Pão de centeio de massa-mãe",""],
       
       
         ["Müsli Brötchen",""]
       ]}
     };
-    let breadMode='kasten';
+    let breadMode='brot';
     const BREAD_GROUPS={
       kasten:[1,3,4,9,10,18],
-      brot:[0,2,5,6,7,8,11,22],
-      broetchen:[12,14,15,16,17,19,20,21]
+      brot:[0,2,5,6,7,8,11,21],
+      broetchen:[12,13,14,15,16,17,19,20,22]
     };
     function renderBreadGallery(lang){
       const d=BREAD_GALLERY[lang]||BREAD_GALLERY.lb;
@@ -841,6 +841,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         const indices=BREAD_GROUPS[breadMode]||BREAD_GROUPS.brot;
         g.innerHTML=indices.map(n=>{
           const x=d.items[n];
+          if(!x||!BREAD_IMAGES[n])return '';
           return '<article class="gallery-item"><a href="'+BREAD_IMAGES[n]+'" target="_blank" rel="noopener"><img src="'+BREAD_IMAGES[n]+'" alt="'+x[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+x[0]+'</h4></div></article>';
         }).join('');
       }
@@ -2343,7 +2344,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     setLang(localStorage.getItem('bbj_lang')||'lb');
     const nav=document.getElementById('nav'),hamb=document.getElementById('hamb');hamb.addEventListener('click',()=>nav.classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
     const callModal=document.getElementById('callModal'),routeModal=document.getElementById('routeModal'),newsModal=document.getElementById('newsModal'),breadGalleryModal=document.getElementById('breadGalleryModal'),cakeGalleryModal=document.getElementById('cakeGalleryModal'),vienGalleryModal=document.getElementById('vienGalleryModal'),seasonGalleryModal=document.getElementById('seasonGalleryModal'),specialtyGalleryModal=document.getElementById('specialtyGalleryModal'),snackGalleryModal=document.getElementById('snackGalleryModal'),iceGalleryModal=document.getElementById('iceGalleryModal');
-    document.querySelectorAll('#breadGalleryTabs [data-bread-mode]').forEach(btn=>btn.addEventListener('click',()=>{breadMode=btn.getAttribute('data-bread-mode')||'kasten';renderBreadGallery(localStorage.getItem('bbj_lang')||'lb')}));
+    document.querySelectorAll('#breadGalleryTabs [data-bread-mode]').forEach(btn=>btn.addEventListener('click',()=>{breadMode=btn.getAttribute('data-bread-mode')||'brot';renderBreadGallery(localStorage.getItem('bbj_lang')||'lb')}));
     document.querySelectorAll('[data-gallery="bread"]').forEach(el=>{const open=()=>{breadGalleryModal.classList.add('open');document.body.classList.add('modal-open');nav.classList.remove('open')};el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
     document.querySelectorAll('[data-gallery="cakes"]').forEach(el=>{const open=()=>{cakeGalleryMode='patisserie';cakeVisibleCount=12;renderCakeGallery(localStorage.getItem('bbj_lang')||'lb');cakeGalleryModal.classList.add('open');document.body.classList.add('modal-open');nav.classList.remove('open')};el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
     document.querySelectorAll('[data-gallery="viennoiserie"]').forEach(el=>{const open=()=>{vienGalleryModal.classList.add('open');document.body.classList.add('modal-open');nav.classList.remove('open')};el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
