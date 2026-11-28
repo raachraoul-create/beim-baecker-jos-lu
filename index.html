@@ -2081,6 +2081,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[DINO_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved birthday cake with figures and fruit.
+    const FIGURES_FRUIT_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-figuren-fruechte-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(FIGURES_FRUIT_BIRTHDAY_INDEX);
+    const FIGURES_FRUIT_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mat Figuren a Friichten','Eng individuell dekoréiert Gebuertsdagstaart mat rouder Glasur, dräi Figuren, Friichten an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit Figuren und Früchten','Individuell dekorierte Geburtstagstorte mit roter Glasur, drei Figuren, Früchten und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire avec figurines et fruits','Gâteau personnalisé avec glaçage rouge, trois figurines, des fruits et une inscription personnalisée.'],
+      pt:['Bolo de aniversário com figuras e frutas','Bolo personalizado com cobertura vermelha, três figuras, frutas e uma inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(FIGURES_FRUIT_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[FIGURES_FRUIT_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
