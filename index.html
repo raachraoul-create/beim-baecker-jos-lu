@@ -1941,6 +1941,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[FELIX_2_JOER_BIRTHDAY_INDEX]=item;
     }
 
+    // Original user's approved edited magic-themed birthday cake photograph.
+    const MAGISCHE_GEBURTSTAGSTORTE_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/harry-potter-geburtstagstorte-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(MAGISCHE_GEBURTSTAGSTORTE_INDEX);
+    const MAGISCHE_GEBURTSTAGSTORTE_TEXT={
+      lb:['Gebuertsdagskuch mat Zauberer-Motiv','Eng handgemaachte Gebuertsdagstaart mat Zauberstaf, Brëll, Schal a gëllene Flilleken.'],
+      de:['Geburtstagstorte mit Zauberer-Motiv','Handgefertigte Geburtstagstorte mit Zauberstab, Brille, Schal und goldenen Flügeln.'],
+      fr:['Gâteau d’anniversaire sur le thème de la magie','Gâteau personnalisé avec baguette magique, lunettes, écharpe et ailes dorées.'],
+      pt:['Bolo de aniversário com tema de magia','Bolo personalizado com varinha mágica, óculos, cachecol e asas douradas.']
+    };
+    for(const [language,item] of Object.entries(MAGISCHE_GEBURTSTAGSTORTE_TEXT)){
+      CAKE_GALLERY[language].items[MAGISCHE_GEBURTSTAGSTORTE_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
