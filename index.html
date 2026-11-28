@@ -1926,6 +1926,21 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       }
     });
 
+    // Added from the user's authentic Cookie Monster birthday cake photo:
+    // original confection and child's photo retained, only the worktop changed.
+    const FELIX_2_JOER_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/felix-cookie-monster-gebuertsdag.webp');
+    CAKE_GROUPS.birthday.unshift(FELIX_2_JOER_BIRTHDAY_INDEX);
+    const FELIX_2_JOER_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch „Felix – 2 Joer“','Perséinlech Gebuertsdagstaart mat bloer Kichelmonster-Dekoratioun, Foto a Kichelcher.'],
+      de:['Geburtstagstorte „Felix – 2 Jahre“','Persönliche Geburtstagstorte mit blauem Krümelmonster-Motiv, Foto und Keksen.'],
+      fr:['Gâteau d’anniversaire « Felix – 2 ans »','Gâteau personnalisé avec monstre bleu, photo et biscuits.'],
+      pt:['Bolo de aniversário « Felix – 2 anos »','Bolo personalizado com um monstro azul, fotografia e bolachas.']
+    };
+    for(const [language,item] of Object.entries(FELIX_2_JOER_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[FELIX_2_JOER_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
