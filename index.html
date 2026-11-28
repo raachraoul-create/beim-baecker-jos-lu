@@ -1997,6 +1997,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[LUIGI_BIRTHDAY_CAKE_INDEX]=item;
     }
 
+    // Approved photo of the 60th birthday cake; image stored losslessly.
+    const MACARON_60_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-60-jahre-macarons-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(MACARON_60_BIRTHDAY_INDEX);
+    const MACARON_60_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch „60 Joer“ mat Macarons','Festlech Gebuertsdagstaart mat Macarons, Hambieren, roude Kréischelen an enger fonkelender 60.'],
+      de:['Geburtstagstorte „60 Jahre“ mit Macarons','Festliche Geburtstagstorte mit Macarons, Himbeeren, roten Johannisbeeren und einer funkelnden 60.'],
+      fr:['Gâteau d’anniversaire « 60 ans » aux macarons','Gâteau de fête décoré de macarons, de framboises, de groseilles rouges et du chiffre 60 scintillant.'],
+      pt:['Bolo de aniversário « 60 anos » com macarons','Bolo festivo decorado com macarons, framboesas, groselhas vermelhas e o número 60 brilhante.']
+    };
+    for(const [language,item] of Object.entries(MACARON_60_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[MACARON_60_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
