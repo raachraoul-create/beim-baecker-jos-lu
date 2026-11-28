@@ -1969,6 +1969,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[KOALA_BIRTHDAY_CAKE_INDEX]=item;
     }
 
+    // Approved blue-character themed birthday cake, Victoria – 6 years.
+    const SCHLUMPF_VICTORIA_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/schlumpf-geburtstagstorte-victoria-6-jahre.webp');
+    CAKE_GROUPS.birthday.unshift(SCHLUMPF_VICTORIA_BIRTHDAY_INDEX);
+    const SCHLUMPF_VICTORIA_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch „Victoria – 6 Joer“','Gebuertsdagstaart mat bloe Schlumpf-Figuren, Champignon-Haisercher a Blummen.'],
+      de:['Geburtstagstorte „Victoria – 6 Jahre“','Geburtstagstorte mit blauen Schlumpf-Figuren, Pilzhäuschen und Blumen.'],
+      fr:['Gâteau d’anniversaire « Victoria – 6 ans »','Gâteau décoré de petits personnages bleus, de maisons champignons et de fleurs.'],
+      pt:['Bolo de aniversário « Victoria – 6 anos »','Bolo decorado com pequenas personagens azuis, casinhas de cogumelos e flores.']
+    };
+    for(const [language,item] of Object.entries(SCHLUMPF_VICTORIA_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[SCHLUMPF_VICTORIA_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
