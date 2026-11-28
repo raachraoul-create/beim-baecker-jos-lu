@@ -2025,6 +2025,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[OLDTIMER_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved birthday cake with fruit and chocolate, original colors.
+    const FRUIT_CHOC_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-fruechte-schokolade-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(FRUIT_CHOC_BIRTHDAY_INDEX);
+    const FRUIT_CHOC_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mat Friichten a Schockela','Eng festlech Gebuertsdagstaart mat Schockelasglasur, faarwege Friichten, Beeren an engem elegante „Happy Birthday“-Schrëftzuch.'],
+      de:['Geburtstagstorte mit Früchten und Schokolade','Festliche Geburtstagstorte mit Schokoladenglasur, einer Auswahl an Früchten und Beeren sowie einem eleganten „Happy Birthday“-Schriftzug.'],
+      fr:['Gâteau d’anniversaire aux fruits et au chocolat','Gâteau festif avec glaçage au chocolat, assortiment de fruits et de baies et une élégante inscription « Happy Birthday ».'],
+      pt:['Bolo de aniversário com frutas e chocolate','Bolo festivo com cobertura de chocolate, uma seleção de frutas e frutos vermelhos e uma elegante inscrição « Happy Birthday ».']
+    };
+    for(const [language,item] of Object.entries(FRUIT_CHOC_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[FRUIT_CHOC_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
