@@ -2053,6 +2053,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[MINNIE_CHOC_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved tractor and butterfly birthday cake photograph.
+    const TRACTOR_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-traktor-schmetterlinge-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(TRACTOR_BIRTHDAY_INDEX);
+    const TRACTOR_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mat Trakter a Päiperleken','Eng individuell dekoréiert Gebuertsdagstaart mat engem gréngen Trakter, faarwege Päiperleken, Friichten, Schockeladekoratioun a perséinleche Schrëftzich.'],
+      de:['Geburtstagstorte mit Traktor und Schmetterlingen','Individuell dekorierte Geburtstagstorte mit grünem Traktor, bunten Schmetterlingen, Früchten, Schokoladendekoration und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire avec tracteur et papillons','Gâteau personnalisé décoré d’un tracteur vert, de papillons colorés, de fruits, de décors en chocolat et d’inscriptions personnalisées.'],
+      pt:['Bolo de aniversário com trator e borboletas','Bolo personalizado decorado com um trator verde, borboletas coloridas, frutas, decoração de chocolate e inscrições personalizadas.']
+    };
+    for(const [language,item] of Object.entries(TRACTOR_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[TRACTOR_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
