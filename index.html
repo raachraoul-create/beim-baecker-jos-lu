@@ -1308,15 +1308,15 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     const PATISSERIE_EXTRA_CAKE_INDICES=[1];
     const CAKE_GROUPS={
       mousses:[],
-      saint:[19,11,36,37,40,41,42,44],
+      saint:[11,36,37,40,41,42],
       birthday:[3,21,31,34,35,38,39,43,50,58,60],
       humor:[30,54,55,56,57],
       wedding:[2,4,5,6,8,9],
-      baptism:[12,59],
+      baptism:[12,44,59],
       communion:[46,47,48,49,51,53],
       father:[22,23,24,25,26,27,28,29,32],
-      christmas:[13,14,20],
-      newyear:[15,16,17,18],
+      christmas:[13,14],
+      newyear:[15,16,17,18,19,20],
       event:[0,1,7,10,33,45,52]
     };
     CAKE_GROUPS.wedding.unshift(61);
@@ -1339,7 +1339,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     const FUSSBALL_VEREINSWAPPEN_INDEX=CAKE_IMAGES.indexOf('images/torten/fussball-torte-vereinswappen.jpg');
     CAKE_GROUPS.birthday.unshift(FUSSBALL_VEREINSWAPPEN_INDEX);
     const NAKED_CAKE_ROSEN_INDEX=CAKE_IMAGES.indexOf('images/torten/naked-cake-rosen-rosa.jpg');
-    CAKE_GROUPS.event.unshift(NAKED_CAKE_ROSEN_INDEX);
+    CAKE_GROUPS.wedding.unshift(NAKED_CAKE_ROSEN_INDEX);
     const RENNAUTO_COLIN_INDEX=CAKE_IMAGES.indexOf('images/torten/rennauto-torte-colin.jpg');
     CAKE_GROUPS.birthday.unshift(RENNAUTO_COLIN_INDEX);
     const FOTOTORTE_RASTA_18_INDEX=CAKE_IMAGES.indexOf('images/torten/fototorte-rasta-18-geburtstag.jpg');
@@ -1368,6 +1368,29 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     Object.entries(BBJ_BAGGER_BIRTHDAY_TITLES).forEach(([lang,title])=>{
       if(!CAKE_GALLERY[lang] || !Array.isArray(CAKE_GALLERY[lang].items))return;
       CAKE_GALLERY[lang].items[BBJ_BAGGER_BIRTHDAY_INDEX]=[title,''];
+    });
+
+    // Already-existing, previously unused seasonal photos from this bakery project's image library.
+    // No new images are generated or duplicated here.
+    const BBJ_EXTRA_CHRISTMAS_IMAGES=[
+      'images/torten/torte-21.webp',
+      'images/torten/torte-26.webp'
+    ];
+    const BBJ_EXTRA_CHRISTMAS_TITLES={
+      lb:['Chrëschtlech Uebsttaart „Joyeux Noël“','Chrëschtlech Schockela-Bûche'],
+      de:['Weihnachtliche Fruchttorte „Joyeux Noël“','Weihnachtliche Schokoladen-Bûche'],
+      fr:['Gâteau de Noël aux fruits « Joyeux Noël »','Bûche au chocolat pour Noël'],
+      pt:['Bolo de Natal com frutos « Joyeux Noël »','Tronco de Natal de chocolate']
+    };
+    BBJ_EXTRA_CHRISTMAS_IMAGES.forEach((path,i)=>{
+      const n=CAKE_IMAGES.length;
+      CAKE_IMAGES.push(path);
+      CAKE_GROUPS.christmas.push(n);
+      Object.entries(BBJ_EXTRA_CHRISTMAS_TITLES).forEach(([lang,titles])=>{
+        if(CAKE_GALLERY[lang]&&Array.isArray(CAKE_GALLERY[lang].items)){
+          CAKE_GALLERY[lang].items[n]=[titles[i],''];
+        }
+      });
     });
 
     function renderCakeGallery(lang){
