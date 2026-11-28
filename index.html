@@ -1983,6 +1983,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[SCHLUMPF_VICTORIA_BIRTHDAY_INDEX]=item;
     }
 
+    // Luigi themed birthday cake photograph as approved by user.
+    const LUIGI_BIRTHDAY_CAKE_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/luigi-geburtstagstorte-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(LUIGI_BIRTHDAY_CAKE_INDEX);
+    const LUIGI_BIRTHDAY_CAKE_TEXT={
+      lb:['Gebuertsdagskuch mam Luigi-Motiv','Gebuertsdagstaart mat engem grénge Luigi-Hutt, engem léiwe Gesiicht a Fondant-Dekoratioun.'],
+      de:['Geburtstagstorte mit Luigi-Motiv','Geburtstagstorte mit grünem Luigi-Hut, fröhlichem Gesicht und Fondant-Dekoration.'],
+      fr:['Gâteau d’anniversaire sur le thème de Luigi','Gâteau décoré d’un chapeau vert, d’un visage souriant et de détails en pâte à sucre.'],
+      pt:['Bolo de aniversário com tema Luigi','Bolo decorado com chapéu verde, rosto sorridente e detalhes em pasta de açúcar.']
+    };
+    for(const [language,item] of Object.entries(LUIGI_BIRTHDAY_CAKE_TEXT)){
+      CAKE_GALLERY[language].items[LUIGI_BIRTHDAY_CAKE_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
