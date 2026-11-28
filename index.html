@@ -1955,6 +1955,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[MAGISCHE_GEBURTSTAGSTORTE_INDEX]=item;
     }
 
+    // Original edited Koala birthday cake photo provided by user.
+    const KOALA_BIRTHDAY_CAKE_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/koala-geburtstagstorte-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(KOALA_BIRTHDAY_CAKE_INDEX);
+    const KOALA_BIRTHDAY_CAKE_TEXT={
+      lb:['Gebuertsdagskuch mat Koalaen','Gebuertsdagstaart mat dräi Koala-Figuren, gréngem Bambus an engem „Happy Birthday“-Schrëftzuch.'],
+      de:['Geburtstagstorte mit Koalas','Geburtstagstorte mit drei Koala-Figuren, grünem Bambus und dem Schriftzug „Happy Birthday“.'],
+      fr:['Gâteau d’anniversaire aux koalas','Gâteau décoré de trois koalas, de bambous verts et d’une inscription « Happy Birthday ».'],
+      pt:['Bolo de aniversário com coalas','Bolo decorado com três coalas, bambu verde e a inscrição « Happy Birthday ».']
+    };
+    for(const [language,item] of Object.entries(KOALA_BIRTHDAY_CAKE_TEXT)){
+      CAKE_GALLERY[language].items[KOALA_BIRTHDAY_CAKE_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
