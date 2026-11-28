@@ -1344,6 +1344,21 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     CAKE_GROUPS.birthday.unshift(RENNAUTO_COLIN_INDEX);
     const FOTOTORTE_RASTA_18_INDEX=CAKE_IMAGES.indexOf('images/torten/fototorte-rasta-18-geburtstag.jpg');
     CAKE_GROUPS.birthday.unshift(FOTOTORTE_RASTA_18_INDEX);
+    // Reuse the existing original photo; this is the birthday cake marked '40'.
+    const BIRTHDAY_40_FRUIT_CAKE_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/patisserie/patisserie-01.webp');
+    CAKE_GROUPS.birthday.unshift(BIRTHDAY_40_FRUIT_CAKE_INDEX);
+    const BIRTHDAY_40_FRUIT_CAKE_TITLES={
+      lb:'Gebuertsdagskuch mat frëschem Uebst – 40 Joer',
+      de:'Geburtstagstorte mit frischen Früchten – 40 Jahre',
+      fr:'Gâteau d’anniversaire aux fruits frais – 40 ans',
+      pt:'Bolo de aniversário com fruta fresca – 40 anos'
+    };
+    Object.entries(BIRTHDAY_40_FRUIT_CAKE_TITLES).forEach(([lang,title])=>{
+      if(CAKE_GALLERY[lang]&&Array.isArray(CAKE_GALLERY[lang].items)){
+        CAKE_GALLERY[lang].items[BIRTHDAY_40_FRUIT_CAKE_INDEX]=[title,''];
+      }
+    });
     const BBJ_BAGGER_BIRTHDAY_TITLES={
       de:'Biskuit, Buttercreme, Marzipan – Geburtstagskuchen',
       lb:'Biskuit, Bottercrème, Marzipan – Gebuertsdagskuch',
@@ -1373,7 +1388,8 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         const d=PATISSERIE_GALLERY[lang]||PATISSERIE_GALLERY.lb;
         const mousseSet=new Set(PATISSERIE_MOUSSE_INDICES);
         const speckgromperIndex=PATISSERIE_IMAGES.indexOf('images/produkte/kokoskugel-nachtrag.webp');
-        const baseItems=d.items.map((x,n)=>({x,n})).filter(o=>!mousseSet.has(o.n)).sort((a,b)=>Number(b.n===speckgromperIndex)-Number(a.n===speckgromperIndex)).map(o=>'<article class="gallery-item"><a href="'+PATISSERIE_IMAGES[o.n]+'" target="_blank" rel="noopener"><img src="'+PATISSERIE_IMAGES[o.n]+'" alt="'+o.x[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+o.x[0]+'</h4></div></article>').join('');
+        const fortyBirthdayPatisserieIndex=PATISSERIE_IMAGES.indexOf('images/patisserie/patisserie-01.webp');
+        const baseItems=d.items.map((x,n)=>({x,n})).filter(o=>!mousseSet.has(o.n)&&o.n!==fortyBirthdayPatisserieIndex).sort((a,b)=>Number(b.n===speckgromperIndex)-Number(a.n===speckgromperIndex)).map(o=>'<article class="gallery-item"><a href="'+PATISSERIE_IMAGES[o.n]+'" target="_blank" rel="noopener"><img src="'+PATISSERIE_IMAGES[o.n]+'" alt="'+o.x[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+o.x[0]+'</h4></div></article>').join('');
         const cakeData=CAKE_GALLERY[lang]||CAKE_GALLERY.lb;
         const extraItems=PATISSERIE_EXTRA_CAKE_INDICES.map(n=>{const x=cakeData.items[n];const title=(CAKE_TITLE_OVERRIDES[lang]||{})[n]||x[0];return '<article class="gallery-item"><a href="'+CAKE_IMAGES[n]+'" target="_blank" rel="noopener"><img src="'+CAKE_IMAGES[n]+'" alt="'+title+'" loading="lazy"></a><div class="gallery-copy"><h4>'+title+'</h4></div></article>'}).join('');
         const briocheTitle=(VIEN_GALLERY[lang]||VIEN_GALLERY.lb).items[16][0];
