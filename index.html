@@ -2236,6 +2236,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[FARM_ANIMALS_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved birch bark wedding cake photograph.
+    const BIRCH_WEDDING_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/hochzeitstorte-birkenholz-baecker-jos.webp');
+    CAKE_GROUPS.wedding.unshift(BIRCH_WEDDING_INDEX);
+    const BIRCH_WEDDING_TEXT={
+      lb:['Dräistäckeg Hochzäitstaart an Holzoptik','Eng rustikal Hochzäitstaart mat dräi Stäck an der Optik vu Biirkeschuel, rosa Blummen, dekorative Vigel an engem Häerz mat perséinlechen Initialen.'],
+      de:['Dreistöckige Hochzeitstorte in Birkenholzoptik','Rustikal gestaltete Hochzeitstorte mit drei Etagen in Birkenrindenoptik, rosa Blüten, dekorativen Vögeln und einem Herz mit persönlichen Initialen.'],
+      fr:['Pièce montée de mariage effet écorce de bouleau','Gâteau de mariage rustique à trois étages, avec décor imitation écorce de bouleau, fleurs roses, oiseaux décoratifs et cœur aux initiales personnalisées.'],
+      pt:['Bolo de casamento de três andares com efeito de casca de bétula','Bolo de casamento de estilo rústico, com três andares, efeito de casca de bétula, flores cor-de-rosa, pássaros decorativos e coração com iniciais personalizadas.']
+    };
+    for(const [language,item] of Object.entries(BIRCH_WEDDING_TEXT)){
+      CAKE_GALLERY[language].items[BIRCH_WEDDING_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
