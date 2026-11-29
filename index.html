@@ -2110,6 +2110,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[CAP_HARDCORE_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved Minnie cake for Zoe's first birthday.
+    const MINNIE_ZOE_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-minnie-zoe-1-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(MINNIE_ZOE_BIRTHDAY_INDEX);
+    const MINNIE_ZOE_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mam Minnie-Motiv','Eng individuell gestalt Taart fir den éischte Gebuertsdag, mat engem Minnie-Motiv, rosa Schleef, klenge Blummen an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit Minnie-Motiv','Individuell gestaltete Torte zum ersten Geburtstag mit Minnie-Motiv, rosa Schleife, kleinen Blüten und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire au motif Minnie','Gâteau personnalisé pour un premier anniversaire, avec motif Minnie, nœud rose, petites fleurs et inscription personnalisée.'],
+      pt:['Bolo de aniversário com motivo Minnie','Bolo personalizado para o primeiro aniversário, com motivo Minnie, laço rosa, pequenas flores e inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(MINNIE_ZOE_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[MINNIE_ZOE_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
