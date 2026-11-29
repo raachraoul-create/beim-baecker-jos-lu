@@ -1573,6 +1573,12 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       fr:['Morceaux de Bamkuch enrobés de chocolat','Petits morceaux de Bamkuch enrobés de chocolat blanc, au lait ou noir.'],
       pt:['Pedaços de Bamkuch com cobertura de chocolate','Pequenos pedaços de Bamkuch cobertos com chocolate branco, de leite ou negro.']
     };
+    const BAMKUCH_GLAZED={
+      lb:['Bamkuch mat Glasur','Traditionelle Bamkuch, Schicht fir Schicht gebak a mat enger feiner Glasur verfeinert.'],
+      de:['Traditioneller Baumkuchen mit Glasur','Schicht für Schicht gebackener Baumkuchen mit seiner charakteristischen Form und einer feinen Glasur.'],
+      fr:['Bamkuch traditionnel glacé','Bamkuch cuit couche après couche, à la forme caractéristique et délicatement glacé.'],
+      pt:['Bamkuch tradicional com cobertura','Bamkuch cozido camada após camada, com a sua forma característica e uma delicada cobertura.']
+    };
     function renderSpecialtyGallery(lang){
       const d=SPECIALTY_GALLERY[lang]||SPECIALTY_GALLERY.lb;
       const tabs=SPECIALTY_TAB_LABELS[lang]||SPECIALTY_TAB_LABELS.lb;
@@ -1594,7 +1600,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       const photo=(src,item)=>'<article class="gallery-item"><a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="'+item[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+item[0]+'</h4><p>'+item[1]+'</p></div></article>';
       let entries=[];
       if(specialtyGalleryMode==='bamkuch'){
-        entries=[[SPECIALTY_IMAGES[0],d.items[0]],['images/spezialitaeten/bamkuch.webp',BAMKUCH_VARIANTS[lang]||BAMKUCH_VARIANTS.lb],['images/spezialitaeten/bamkuch-herstellung.webp',BAMKUCH_PRODUCTION[lang]||BAMKUCH_PRODUCTION.lb],['images/spezialitaeten/bamkuch-backvorgang.webp',BAMKUCH_BAKING[lang]||BAMKUCH_BAKING.lb],['images/spezialitaeten/bamkuch-schokoladenstuecke.webp',BAMKUCH_CHOCOLATE_PIECES[lang]||BAMKUCH_CHOCOLATE_PIECES.lb]];
+        entries=[[SPECIALTY_IMAGES[0],d.items[0]],['images/spezialitaeten/bamkuch.webp',BAMKUCH_VARIANTS[lang]||BAMKUCH_VARIANTS.lb],['images/spezialitaeten/bamkuch-herstellung.webp',BAMKUCH_PRODUCTION[lang]||BAMKUCH_PRODUCTION.lb],['images/spezialitaeten/bamkuch-backvorgang.webp',BAMKUCH_BAKING[lang]||BAMKUCH_BAKING.lb],['images/spezialitaeten/bamkuch-schokoladenstuecke.webp',BAMKUCH_CHOCOLATE_PIECES[lang]||BAMKUCH_CHOCOLATE_PIECES.lb],['images/spezialitaeten/bamkuch-glasiert.webp',BAMKUCH_GLAZED[lang]||BAMKUCH_GLAZED.lb]];
       }else if(specialtyGalleryMode==='crochet'){
         entries=[[SPECIALTY_IMAGES[2],d.items[2]]];
       }else if(specialtyGalleryMode==='misc'){
