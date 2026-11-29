@@ -2264,6 +2264,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[RED_BLACK_ROSES_WEDDING_INDEX]=item;
     }
 
+    // Approved fruit and white roses wedding cake photograph.
+    const FRUIT_ROSES_WEDDING_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/hochzeitstorte-fruechte-weisse-rosen-baecker-jos.webp');
+    CAKE_GROUPS.wedding.unshift(FRUIT_ROSES_WEDDING_INDEX);
+    const FRUIT_ROSES_WEDDING_TEXT={
+      lb:['Zweestäckeg Hochzäitstaart mat Uebst a wäisse Rousen','Eng elegant Hochzäitstaart mat zwee Stäck, donkeler Schockelasglasur, frëschem Uebst a wäisse Rousen als Dekoratioun.'],
+      de:['Zweistöckige Hochzeitstorte mit Früchten und weißen Rosen','Elegante Hochzeitstorte mit zwei Etagen, dunkler Schokoladenglasur, frischen Früchten und weißen Rosen als Dekoration.'],
+      fr:['Gâteau de mariage à deux étages aux fruits et roses blanches','Gâteau de mariage élégant à deux étages, avec glaçage au chocolat noir, fruits frais et roses blanches décoratives.'],
+      pt:['Bolo de casamento de dois andares com frutas e rosas brancas','Bolo de casamento elegante de dois andares, com cobertura de chocolate negro, frutas frescas e rosas brancas decorativas.']
+    };
+    for(const [language,item] of Object.entries(FRUIT_ROSES_WEDDING_TEXT)){
+      CAKE_GALLERY[language].items[FRUIT_ROSES_WEDDING_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
