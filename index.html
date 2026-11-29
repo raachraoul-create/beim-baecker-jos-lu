@@ -2180,6 +2180,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[GUITAR_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved beach and camper-themed birthday cake photograph.
+    const BEACH_CAMPER_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-strand-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(BEACH_CAMPER_BIRTHDAY_INDEX);
+    const BEACH_CAMPER_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mat Plage- a Campingmotiv','Eng individuell gestalt Gebuertsdagstaart mat enger Plage, bloem Mier, engem modelléierte Camper, engem Surfbrett a klenge maritimen Detailer.'],
+      de:['Geburtstagstorte mit Strand- und Campingmotiv','Individuell gestaltete Geburtstagstorte mit Sandstrand, blauem Meer, modelliertem Wohnmobil, Surfbrett und liebevollen maritimen Details.'],
+      fr:['Gâteau d’anniversaire sur le thème de la plage et du camping','Gâteau d’anniversaire personnalisé avec plage de sable, mer bleue, camping-car modelé, planche de surf et petits détails marins.'],
+      pt:['Bolo de aniversário com tema de praia e campismo','Bolo de aniversário personalizado com praia de areia, mar azul, autocaravana modelada, prancha de surf e pequenos detalhes marítimos.']
+    };
+    for(const [language,item] of Object.entries(BEACH_CAMPER_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[BEACH_CAMPER_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
