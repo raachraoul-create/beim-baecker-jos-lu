@@ -1038,6 +1038,15 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       PATISSERIE_GALLERY[language].items[FROG_PASTRY_INDEX]=['?',''];
     }
 
+    // Two approved individual pastry photos; names pending confirmation.
+    for(const photo of ["images/patisserie/creme-schichtgebaeck-nachtrag.webp","images/patisserie/rundes-gebaeck-nachtrag.webp"]){
+      const index=PATISSERIE_IMAGES.length;
+      PATISSERIE_IMAGES.push(photo);
+      for(const language of ['lb','de','fr','pt']){
+        PATISSERIE_GALLERY[language].items[index]=['?',''];
+      }
+    }
+
     const CAKE_GALLERY={
       lb:{title:'Pâtisserie & Taarte',intro:'Handgemaachten Taarte fir besonnesch Momenter – frësch aus eiser Backstuff, mat vill Suergfalt dekoréiert a passend fir Gebuertsdag, Familljefest, Pappendag oder ganz perséinlech Geleeënheeten.',items:[
         ["Bottercrème-Kuch mat Pralinnen", "Feine Bottercrème-Kuch mat dekorative Pralinnen an eleganter Dekoratioun – suergfälteg gestalt fir e besonnesche Genossmoment."],
