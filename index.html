@@ -2045,6 +2045,19 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         ["Bolo gelado rosa com decoração de doces", "Bolo gelado redondo com pontos de creme de manteiga rosa e decoração colorida de chocolate e glacê: gotas de gelado, formas de praline e detalhes festivos – apresentado artesanalmente sobre um tabuleiro dourado."]
       ]}
     };
+    // Easter-themed ice cream cake.
+    const EASTER_LAMB_ICE_INDEX=ICE_IMAGES.length;
+    ICE_IMAGES.push('images/eis/eistorte-ostern-lamm.jpg');
+    const EASTER_LAMB_ICE_TEXT={
+      lb:['Eistaart mat Ouschtermotiv','Festlech Eistaart mat engem Ouschterlamm, rosa a rouden Dekoratiounen a faarwege Figuren.'],
+      de:['Eistorte mit Ostermotiv','Festlich gestaltete Eistorte mit einem Osterlamm, rosa-roten Verzierungen und farbenfrohen Dekorfiguren.'],
+      fr:['Gâteau glacé de Pâques','Gâteau glacé festif décoré d’un agneau pascal, de motifs roses et rouges et de figurines colorées.'],
+      pt:['Bolo gelado de Páscoa','Bolo gelado festivo decorado com um cordeiro pascal, motivos em rosa e vermelho e figuras coloridas.']
+    };
+    for(const [language,item] of Object.entries(EASTER_LAMB_ICE_TEXT)){
+      ICE_GALLERY[language].items[EASTER_LAMB_ICE_INDEX]=item;
+    }
+
     // The two original ice creations from the ice gallery are also suitable
     // for the Silvester / Neit Joer cake gallery. Keep them in both galleries.
     // Runtime indices are allocated after all earlier cake-image additions.
