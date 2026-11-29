@@ -2278,6 +2278,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[FRUIT_ROSES_WEDDING_INDEX]=item;
     }
 
+    // Approved white floral eucalyptus wedding cake photograph.
+    const WHITE_FLOWERS_WEDDING_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/hochzeitstorte-weisse-blumen-eukalyptus-baecker-jos.webp');
+    CAKE_GROUPS.wedding.unshift(WHITE_FLOWERS_WEDDING_INDEX);
+    const WHITE_FLOWERS_WEDDING_TEXT={
+      lb:['Hochzäitstaart mat wäisse Blummen an Eukalyptus','Eng elegant Hochzäitstaart mat enger wäisser Uewerfläch, dezente Strukturen an engem Arrangement aus wäisse Blummen an Eukalyptus.'],
+      de:['Hochzeitstorte mit weißen Blumen und Eukalyptus','Elegante, einstöckige Hochzeitstorte mit weißer Oberfläche, feiner Linienstruktur und einem stilvollen Arrangement aus weißen Blumen und Eukalyptus.'],
+      fr:['Gâteau de mariage aux fleurs blanches et à l’eucalyptus','Gâteau de mariage élégant à un étage, avec finition blanche légèrement texturée et composition florale de fleurs blanches et d’eucalyptus.'],
+      pt:['Bolo de casamento com flores brancas e eucalipto','Bolo de casamento elegante de um andar, com acabamento branco de textura delicada e um arranjo de flores brancas e eucalipto.']
+    };
+    for(const [language,item] of Object.entries(WHITE_FLOWERS_WEDDING_TEXT)){
+      CAKE_GALLERY[language].items[WHITE_FLOWERS_WEDDING_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
