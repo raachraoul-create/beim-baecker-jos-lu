@@ -2208,6 +2208,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[MUSIC_FIFTY_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved turtle-shaped birthday cake photograph.
+    const TURTLE_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-schildkroete-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(TURTLE_BIRTHDAY_INDEX);
+    const TURTLE_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch a Form vun enger Schildkröt','Eng individuell gestalt Gebuertsdagstaart a Form vun enger Schildkröt mat faarwegem Panzer, groussen Aen a klenge Blummen.'],
+      de:['Geburtstagstorte in Schildkrötenform','Individuell gestaltete Geburtstagstorte in Form einer Schildkröte mit farbenfrohem Panzer, großen Augen und liebevollen Blumendetails.'],
+      fr:['Gâteau d’anniversaire en forme de tortue','Gâteau d’anniversaire personnalisé en forme de tortue, avec carapace colorée, grands yeux et petites fleurs décoratives.'],
+      pt:['Bolo de aniversário em forma de tartaruga','Bolo de aniversário personalizado em forma de tartaruga, com carapaça colorida, olhos grandes e pequenos detalhes florais.']
+    };
+    for(const [language,item] of Object.entries(TURTLE_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[TURTLE_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
