@@ -2250,6 +2250,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[BIRCH_WEDDING_INDEX]=item;
     }
 
+    // Approved red and black rose wedding cake photograph.
+    const RED_BLACK_ROSES_WEDDING_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/hochzeitstorte-rote-schwarze-rosen-baecker-jos.webp');
+    CAKE_GROUPS.wedding.unshift(RED_BLACK_ROSES_WEDDING_INDEX);
+    const RED_BLACK_ROSES_WEDDING_TEXT={
+      lb:['Dräistäckeg Hochzäitstaart mat rouden a schwaarze Rousen','Eng elegant Hochzäitstaart mat dräi Stäck, rouden a schwaarze Rousen, feinem Spëtzendekor a mëllen rosa Akzenter.'],
+      de:['Dreistöckige Hochzeitstorte mit roten und schwarzen Rosen','Elegante Hochzeitstorte mit drei Etagen, roten und schwarzen Rosen, filigraner Spitzenoptik und zarten rosafarbenen Akzenten.'],
+      fr:['Pièce montée de mariage aux roses rouges et noires','Gâteau de mariage élégant à trois étages, orné de roses rouges et noires, de délicats motifs de dentelle et de touches de rose poudré.'],
+      pt:['Bolo de casamento de três andares com rosas vermelhas e pretas','Bolo de casamento elegante de três andares, com rosas vermelhas e pretas, delicados motivos de renda e suaves tons de rosa.']
+    };
+    for(const [language,item] of Object.entries(RED_BLACK_ROSES_WEDDING_TEXT)){
+      CAKE_GALLERY[language].items[RED_BLACK_ROSES_WEDDING_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
