@@ -1820,6 +1820,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     };
     let snackGalleryMode='sandwiches';
     const SNACK_GROUPS={sandwiches:[4,7,9,12,13,14,15,16],fingerfood:[0,17,1,2,5,8,10,11],salads:[3,6]};
+    // Approved shrimp and cheese croquettes photograph.
+    const CROQUETTES_SNACK_INDEX=SNACK_IMAGES.length;
+    SNACK_IMAGES.push('crevetten-kaese-kroketten');
+    SNACK_GROUPS.fingerfood.unshift(CROQUETTES_SNACK_INDEX);
+    const CROQUETTES_SNACK_TEXT={
+      lb:['Crevetten- a Kéiskroketten','Panéiert Kroketten an zwou Varianten: mat Crevetten oder mat Kéis. Eng häerzhaft Spezialitéit fir den Aperitif, de Buffet oder eng kleng Paus.'],
+      de:['Garnelen- und Käsekroketten','Panierte Kroketten in zwei Varianten: mit Garnelen oder mit Käse. Eine herzhafte Spezialität für den Aperitif, das Buffet oder als Snack.'],
+      fr:['Croquettes aux crevettes et au fromage','Croquettes panées en deux variantes : aux crevettes ou au fromage. Une spécialité salée pour l’apéritif, un buffet ou une pause gourmande.'],
+      pt:['Croquetes de camarão e de queijo','Croquetes panados em duas variedades: de camarão ou de queijo. Uma especialidade salgada para aperitivos, buffets ou lanches.']
+    };
+    for(const [language,item] of Object.entries(CROQUETTES_SNACK_TEXT)){
+      SNACK_GALLERY[language].items[CROQUETTES_SNACK_INDEX]=item;
+    }
+
     const SNACK_TAB_LABELS={
       lb:{sandwiches:'Sandwichen & Wraps',fingerfood:'Canapéen & Fingerfood',salads:'Zaloten & Geméis'},
       de:{sandwiches:'Sandwiches & Wraps',fingerfood:'Canapés & Fingerfood',salads:'Salate & Gemüse'},
