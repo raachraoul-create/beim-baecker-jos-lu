@@ -2124,6 +2124,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[MINNIE_ZOE_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved glider-themed birthday cake photograph.
+    const GLIDER_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-segelflugzeug-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(GLIDER_BIRTHDAY_INDEX);
+    const GLIDER_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mam Segelfliger','Eng individuell gestalt Gebuertsdagstaart mat türkisbloer Dekoratioun, engem wäisse Segelfliger, klenge Wolleken an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit Segelflugzeug','Individuell gestaltete Geburtstagstorte mit türkisblauer Oberfläche, weißem Segelflugzeug, kleinen Wolken und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire avec planeur','Gâteau d’anniversaire personnalisé, décoré de bleu turquoise, d’un planeur blanc, de petits nuages et d’une inscription personnalisée.'],
+      pt:['Bolo de aniversário com planador','Bolo de aniversário personalizado com decoração azul-turquesa, um planador branco, pequenas nuvens e uma inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(GLIDER_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[GLIDER_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
