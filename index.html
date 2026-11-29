@@ -1074,6 +1074,13 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       PATISSERIE_GALLERY[language].items[SNICKERS_PASTRY_INDEX]=['Snickers',''];
     }
 
+    // Pastry assortment: product name pending confirmation.
+    const UNKNOWN_CHOC_PASTRY_INDEX=PATISSERIE_IMAGES.length;
+    PATISSERIE_IMAGES.push('images/patisserie/schokoladen-gebaeck-nachtrag.jpg');
+    for(const language of ['lb','de','fr','pt']){
+      PATISSERIE_GALLERY[language].items[UNKNOWN_CHOC_PASTRY_INDEX]=['?',''];
+    }
+
     const CAKE_GALLERY={
       lb:{title:'Pâtisserie & Taarte',intro:'Handgemaachten Taarte fir besonnesch Momenter – frësch aus eiser Backstuff, mat vill Suergfalt dekoréiert a passend fir Gebuertsdag, Familljefest, Pappendag oder ganz perséinlech Geleeënheeten.',items:[
         ["Bottercrème-Kuch mat Pralinnen", "Feine Bottercrème-Kuch mat dekorative Pralinnen an eleganter Dekoratioun – suergfälteg gestalt fir e besonnesche Genossmoment."],
