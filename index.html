@@ -1594,6 +1594,12 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       fr:['Figurines en chocolat de Pâques','Lapins en chocolat et autres figurines gourmandes pour Pâques.'],
       pt:['Figuras de chocolate da Páscoa','Coelhos de chocolate e outras figuras para a Páscoa.']
     };
+    const EASTER_PRALINE_EGGS={
+      lb:['Ouschtereeër mat Pralinne gefëllt','Schockelas-Ouschtereeër mat enger Auswiel u feine Pralinnen.'],
+      de:['Mit Pralinen gefüllte Ostereier','Schokoladen-Ostereier mit einer Auswahl feiner Pralinen – eine süße Geschenkidee zu Ostern.'],
+      fr:['Œufs de Pâques garnis de pralines','Œufs de Pâques en chocolat garnis d’un assortiment de pralines.'],
+      pt:['Ovos de Páscoa recheados com bombons','Ovos de chocolate com uma seleção de bombons, ideais para oferecer na Páscoa.']
+    };
     const BAMKUCH_PRODUCTION={
       lb:['Bamkuch – traditionell Hierstellung','En Abléck an eis Backstuff: De Bamkuch gëtt Schicht fir Schicht op enger dréiender Walz virun der Flam gebak.'],
       de:['Baumkuchen – traditionelle Herstellung','Ein Blick in unsere Backstube: Der Baumkuchen wird Schicht für Schicht auf einer rotierenden Walze vor der Flamme gebacken.'],
@@ -1651,7 +1657,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       }else if(specialtyGalleryMode==='misc'){
         entries=[[SPECIALTY_IMAGES[1],d.items[1]]];
       }else if(specialtyGalleryMode==='easter'){
-        entries=[[SPECIALTY_IMAGES[4],EASTER_SPECIALTY[lang]||EASTER_SPECIALTY.lb]];
+        entries=[[SPECIALTY_IMAGES[4],EASTER_SPECIALTY[lang]||EASTER_SPECIALTY.lb],['images/spezialitaeten/osterei-mit-pralinen.jpg',EASTER_PRALINE_EGGS[lang]||EASTER_PRALINE_EGGS.lb]];
       }
       if(g){
         if(specialtyGalleryMode==='knippercher'){
