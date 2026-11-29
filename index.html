@@ -2520,6 +2520,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[MEDITERRANEAN_HOUSE_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved diamond wedding anniversary cake photograph.
+    const DIAMOND_WEDDING_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/hochzeitstorte-diamantene-hochzeit.jpg');
+    CAKE_GROUPS.wedding.unshift(DIAMOND_WEDDING_INDEX);
+    const DIAMOND_WEDDING_TEXT={
+      lb:['Taart fir d’Diamantenhochzäit','Eng individuell gestalt Taart mat rouden Häerzer, Beeren, zwee gëllene Réng an engem perséinleche Schrëftzuch.'],
+      de:['Torte zur diamantenen Hochzeit','Individuell gestaltete Torte mit roten Herzen, Beeren, zwei goldfarbenen Ringen und persönlicher Beschriftung.'],
+      fr:['Gâteau de noces de diamant','Gâteau personnalisé avec des cœurs rouges, des fruits rouges, deux alliances dorées et une inscription personnalisée.'],
+      pt:['Bolo de bodas de diamante','Bolo personalizado com corações vermelhos, frutos vermelhos, duas alianças douradas e uma inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(DIAMOND_WEDDING_TEXT)){
+      CAKE_GALLERY[language].items[DIAMOND_WEDDING_INDEX]=item;
+    }
+
     // Approved birch bark wedding cake photograph.
     const BIRCH_WEDDING_INDEX=CAKE_IMAGES.length;
     CAKE_IMAGES.push('images/torten/hochzeitstorte-birkenholz-baecker-jos.webp');
