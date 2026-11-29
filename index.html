@@ -1555,6 +1555,12 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       fr:['Figurines en chocolat de Pâques','Lapins en chocolat et autres figurines gourmandes pour Pâques.'],
       pt:['Figuras de chocolate da Páscoa','Coelhos de chocolate e outras figuras para a Páscoa.']
     };
+    const BAMKUCH_PRODUCTION={
+      lb:['Bamkuch – traditionell Hierstellung','En Abléck an eis Backstuff: De Bamkuch gëtt Schicht fir Schicht op enger dréiender Walz virun der Flam gebak.'],
+      de:['Baumkuchen – traditionelle Herstellung','Ein Blick in unsere Backstube: Der Baumkuchen wird Schicht für Schicht auf einer rotierenden Walze vor der Flamme gebacken.'],
+      fr:['Bamkuch – fabrication traditionnelle','Un aperçu de notre fournil : le Bamkuch est cuit couche après couche sur un rouleau tournant devant la flamme.'],
+      pt:['Bamkuch – preparação tradicional','Um olhar sobre a nossa padaria: o Bamkuch é cozido camada por camada num rolo giratório diante da chama.']
+    };
     function renderSpecialtyGallery(lang){
       const d=SPECIALTY_GALLERY[lang]||SPECIALTY_GALLERY.lb;
       const tabs=SPECIALTY_TAB_LABELS[lang]||SPECIALTY_TAB_LABELS.lb;
@@ -1576,7 +1582,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       const photo=(src,item)=>'<article class="gallery-item"><a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="'+item[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+item[0]+'</h4><p>'+item[1]+'</p></div></article>';
       let entries=[];
       if(specialtyGalleryMode==='bamkuch'){
-        entries=[[SPECIALTY_IMAGES[0],d.items[0]],['images/spezialitaeten/bamkuch.webp',BAMKUCH_VARIANTS[lang]||BAMKUCH_VARIANTS.lb]];
+        entries=[[SPECIALTY_IMAGES[0],d.items[0]],['images/spezialitaeten/bamkuch.webp',BAMKUCH_VARIANTS[lang]||BAMKUCH_VARIANTS.lb],['images/spezialitaeten/bamkuch-herstellung.webp',BAMKUCH_PRODUCTION[lang]||BAMKUCH_PRODUCTION.lb]];
       }else if(specialtyGalleryMode==='crochet'){
         entries=[[SPECIALTY_IMAGES[2],d.items[2]]];
       }else if(specialtyGalleryMode==='misc'){
