@@ -2166,6 +2166,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[MASSAGE_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved guitar-themed birthday cake photograph.
+    const GUITAR_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-gitarre-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(GUITAR_BIRTHDAY_INDEX);
+    const GUITAR_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mam Gittar-Motiv','Eng individuell gestalt Gebuertsdagstaart mat enger modelléierter Gittar, feiner Schockelasdekoratioun an engem perséinleche Schrëftzuch – fir Museksfrënn.'],
+      de:['Geburtstagstorte mit Gitarrenmotiv','Individuell gestaltete Geburtstagstorte mit modellierter Gitarre, feinen Schokoladenverzierungen und persönlicher Beschriftung – für Musikliebhaber.'],
+      fr:['Gâteau d’anniversaire au motif guitare','Gâteau d’anniversaire personnalisé avec guitare modelée, fines décorations en chocolat et inscription personnalisée – pour les passionnés de musique.'],
+      pt:['Bolo de aniversário com motivo de guitarra','Bolo de aniversário personalizado com guitarra modelada, delicadas decorações de chocolate e inscrição personalizada – para os amantes de música.']
+    };
+    for(const [language,item] of Object.entries(GUITAR_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[GUITAR_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
