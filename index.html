@@ -2152,6 +2152,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[SPIDERMAN_FOUR_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved massage-themed birthday cake photograph.
+    const MASSAGE_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-massage-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(MASSAGE_BIRTHDAY_INDEX);
+    const MASSAGE_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mam Massage-Motiv','Eng individuell gestalt Gebuertsdagstaart mat grénger Dekoratioun, enger modelléierter Massageszeen, klenge Blummen an engem festleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit Massage-Motiv','Individuell gestaltete Geburtstagstorte mit grüner Oberfläche, modellierter Massageszene, kleinen Blüten und festlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire sur le thème du massage','Gâteau d’anniversaire personnalisé avec décoration verte, scène de massage modelée, petites fleurs et inscription festive.'],
+      pt:['Bolo de aniversário com tema de massagem','Bolo de aniversário personalizado com decoração verde, cena de massagem modelada, pequenas flores e inscrição festiva.']
+    };
+    for(const [language,item] of Object.entries(MASSAGE_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[MASSAGE_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
