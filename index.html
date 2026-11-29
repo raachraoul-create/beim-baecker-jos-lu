@@ -1561,6 +1561,12 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       fr:['Bamkuch – fabrication traditionnelle','Un aperçu de notre fournil : le Bamkuch est cuit couche après couche sur un rouleau tournant devant la flamme.'],
       pt:['Bamkuch – preparação tradicional','Um olhar sobre a nossa padaria: o Bamkuch é cozido camada por camada num rolo giratório diante da chama.']
     };
+    const BAMKUCH_BAKING={
+      lb:['Bamkuch – de Bakvirgang','De Bamkuch kritt beim Bake Schicht fir Schicht seng typesch Form a gëllenbrong Uewerfläch.'],
+      de:['Baumkuchen – der Backvorgang','Beim Backen erhält der Baumkuchen Schicht für Schicht seine charakteristische Form und goldbraune Oberfläche.'],
+      fr:['Bamkuch – la cuisson','Au fil de la cuisson, le Bamkuch prend couche après couche sa forme caractéristique et sa surface dorée.'],
+      pt:['Bamkuch – o processo de cozedura','Durante a cozedura, o Bamkuch ganha, camada após camada, a sua forma característica e superfície dourada.']
+    };
     function renderSpecialtyGallery(lang){
       const d=SPECIALTY_GALLERY[lang]||SPECIALTY_GALLERY.lb;
       const tabs=SPECIALTY_TAB_LABELS[lang]||SPECIALTY_TAB_LABELS.lb;
@@ -1582,7 +1588,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       const photo=(src,item)=>'<article class="gallery-item"><a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="'+item[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+item[0]+'</h4><p>'+item[1]+'</p></div></article>';
       let entries=[];
       if(specialtyGalleryMode==='bamkuch'){
-        entries=[[SPECIALTY_IMAGES[0],d.items[0]],['images/spezialitaeten/bamkuch.webp',BAMKUCH_VARIANTS[lang]||BAMKUCH_VARIANTS.lb],['images/spezialitaeten/bamkuch-herstellung.webp',BAMKUCH_PRODUCTION[lang]||BAMKUCH_PRODUCTION.lb]];
+        entries=[[SPECIALTY_IMAGES[0],d.items[0]],['images/spezialitaeten/bamkuch.webp',BAMKUCH_VARIANTS[lang]||BAMKUCH_VARIANTS.lb],['images/spezialitaeten/bamkuch-herstellung.webp',BAMKUCH_PRODUCTION[lang]||BAMKUCH_PRODUCTION.lb],['images/spezialitaeten/bamkuch-backvorgang.webp',BAMKUCH_BAKING[lang]||BAMKUCH_BAKING.lb]];
       }else if(specialtyGalleryMode==='crochet'){
         entries=[[SPECIALTY_IMAGES[2],d.items[2]]];
       }else if(specialtyGalleryMode==='misc'){
