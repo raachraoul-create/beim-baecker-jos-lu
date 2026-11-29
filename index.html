@@ -2138,6 +2138,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[GLIDER_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved Spider-Man number four birthday cake photograph.
+    const SPIDERMAN_FOUR_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-spiderman-vier-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(SPIDERMAN_FOUR_BIRTHDAY_INDEX);
+    const SPIDERMAN_FOUR_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mam Spider-Man-Motiv','Eng individuell gestalt Gebuertsdagstaart a Form vun der Zuel 4, mat rouder a bloer Dekoratioun, engem Spannennetz, enger Spider-Man-Figur an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit Spider-Man-Motiv','Individuell gestaltete Geburtstagstorte in Form der Zahl 4 mit rot-blauer Dekoration, Spinnennetz, Spider-Man-Figur und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire au motif Spider-Man','Gâteau personnalisé en forme de chiffre 4, avec décoration rouge et bleue, toile d’araignée, figurine Spider-Man et inscription personnalisée.'],
+      pt:['Bolo de aniversário com motivo Spider-Man','Bolo personalizado em forma do número 4, com decoração vermelha e azul, teia de aranha, figura do Spider-Man e inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(SPIDERMAN_FOUR_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[SPIDERMAN_FOUR_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
