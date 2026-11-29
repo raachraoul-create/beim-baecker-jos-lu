@@ -2421,6 +2421,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[BEEHIVE_70_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved humorous emoji cake photograph.
+    const HUMOR_EMOJI_CAKE_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/humorvolle-emoji-torte-baecker-jos.jpg');
+    CAKE_GROUPS.humor.unshift(HUMOR_EMOJI_CAKE_INDEX);
+    const HUMOR_EMOJI_CAKE_TEXT={
+      lb:['Humorvoll Emoji-Taart','Eng originell Taart mam witzegen Emoji-Motiv, groussen Aen an engem breede Laachen – fir eng lëschteg Iwwerraschung.'],
+      de:['Humorvolle Emoji-Torte','Originell gestaltete Torte mit einem witzigen Emoji-Motiv, großen Augen und einem breiten Lächeln – für eine humorvolle Überraschung.'],
+      fr:['Gâteau humoristique emoji','Un gâteau original en forme d’emoji amusant, avec de grands yeux et un large sourire, pour une surprise pleine d’humour.'],
+      pt:['Bolo divertido com emoji','Bolo original em forma de emoji divertido, com olhos grandes e um sorriso largo, para uma surpresa cheia de humor.']
+    };
+    for(const [language,item] of Object.entries(HUMOR_EMOJI_CAKE_TEXT)){
+      CAKE_GALLERY[language].items[HUMOR_EMOJI_CAKE_INDEX]=item;
+    }
+
     // Approved birch bark wedding cake photograph.
     const BIRCH_WEDDING_INDEX=CAKE_IMAGES.length;
     CAKE_IMAGES.push('images/torten/hochzeitstorte-birkenholz-baecker-jos.webp');
