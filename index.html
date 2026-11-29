@@ -2222,6 +2222,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[TURTLE_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved farm-themed birthday cake photograph with original colors.
+    const FARM_ANIMALS_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-bauernhof-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(FARM_ANIMALS_BIRTHDAY_INDEX);
+    const FARM_ANIMALS_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch mam Bauerenhaff-Motiv','Eng individuell gestalt Gebuertsdagstaart mat engem bloen Trakter, engem Bauer, modelléierte Bauerenhaffdéieren, Blummen an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit Bauernhofmotiv','Individuell gestaltete Geburtstagstorte mit blauem Traktor, Bauernfigur, modellierten Bauernhoftieren, kleinen Blüten und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire sur le thème de la ferme','Gâteau personnalisé avec tracteur bleu, figurine de fermier, animaux de la ferme modelés, petites fleurs et inscription personnalisée.'],
+      pt:['Bolo de aniversário com tema de quinta','Bolo de aniversário personalizado com trator azul, figura de agricultor, animais da quinta modelados, pequenas flores e inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(FARM_ANIMALS_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[FARM_ANIMALS_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
