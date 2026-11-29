@@ -332,7 +332,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
           <article class="product clickable" data-gallery="viennoiserie" role="button" tabindex="0" aria-label="Viennoiserie entdecken"><img src="images/produkte/mandelcroissant-nachtrag.webp" alt="Mandelcroissant aus dem Sortiment Beim Bäcker Jos" loading="lazy"><div class="product-copy"><b data-i18n="p2">Viennoiserie</b><p data-i18n="p2t">Croissants, Mëtschen a séiss Klassiker.</p></div></article>
           <article class="product clickable" data-gallery="season" role="button" tabindex="0" aria-label="Saisonale Spezialitéiten entdecken"><img src="images/teilchen/galette-stoffien.webp" alt="Saisonal Spezialitéit: Galette des Rois" loading="lazy"><div class="product-copy"><b data-i18n="p7">Saison</b><p data-i18n="p7t">Spezialitéiten fir déi verschidde Joreszäiten.</p></div></article>
           <article class="product clickable" data-gallery="cakes" role="button" tabindex="0" aria-label="Pâtisserie & Torten entdecken"><img src="images/torten/torte-01.webp" alt="Hochzeitstorte aus der Backstube" loading="lazy"><div class="product-copy"><b data-i18n="p3">Pâtisserie & Torten</b><p data-i18n="p3t">Fir kleng Freed a grouss Momenter.</p></div></article>
-          <article class="product clickable" data-gallery="mignardises" role="button" tabindex="0" aria-label="Mignardises – Simple &amp; Luxe"><img src="images/produkte/mignardises-simple-luxe-baecker-jos.webp" alt="Mignardises – Simple &amp; Luxe" loading="lazy"><div class="product-copy"><b>Mignardises – Simple &amp; Luxe</b><p id="mignardisesProductIntro">Kleng Pâtisserien fir all Occasioun.</p></div></article>
           <article class="product clickable" data-gallery="snacks" role="button" tabindex="0" aria-label="Snacks, Fingerfood & Catering entdecken"><img src="images/snacks/canapes.webp" alt="Snacks und Catering Beim Bäcker Jos" loading="lazy"><div class="product-copy"><b data-i18n="p4">Snacks & Sandwiches</b><p data-i18n="p4t">Fir eng séier a gutt Paus.</p></div></article>
           <article class="product clickable" data-gallery="specialties" data-specialty-mode="bamkuch" role="button" tabindex="0" aria-label="Bamkuch entdecken"><img src="images/spezialitaeten/bamkuch.webp" alt="Bamkuch Beim Bäcker Jos" loading="lazy"><div class="product-copy"><b data-i18n="p5">Bamkuch</b><p data-i18n="p5t">Bamkuch a verschiddene Schockelasvarianten.</p></div></article>
           <article class="product clickable" data-gallery="specialties" data-specialty-mode="crochet" role="button" tabindex="0" aria-label="Crochet entdecken"><img src="images/neu/crochet-klassisch.webp" alt="Crochet Waffelspezialitéit" loading="lazy"><div class="product-copy"><b data-i18n="p8">Crochet</b><p data-i18n="p8t">Knusprech Waffelspezialitéiten.</p></div></article>
@@ -493,6 +492,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
             <label class="cake-mobile-category" aria-label="Kategorie">
               <select id="cakeGallerySelect">
                 <option value="patisserie">Pâtisserie</option>
+                <option value="mignardises">Mignardises – Simple &amp; Luxe</option>
                 <option value="mousses">Mousses</option>
                 <option value="saint">Saint-Honoré</option>
                 <option value="birthday">Gebuertsdag</option>
@@ -509,6 +509,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
           </div>
           <div class="gallery-tabs" id="cakeGalleryTabs">
             <button class="gallery-tab active" type="button" data-cake-mode="patisserie">Pâtisserie</button>
+            <button class="gallery-tab" type="button" data-cake-mode="mignardises">Mignardises – Simple &amp; Luxe</button>
             <button class="gallery-tab" type="button" data-cake-mode="mousses">Mousses</button>
             <button class="gallery-tab" type="button" data-cake-mode="saint">Saint-Honoré</button>
             <button class="gallery-tab" type="button" data-cake-mode="birthday">Gebuertsdag</button>
@@ -645,24 +646,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         </div>
       </div>
       <div class="gallery-scroll"><div class="gallery-grid" id="iceGalleryGrid"></div></div>
-    </div>
-  </div>
-
-  <div class="modal gallery-modal" id="mignardisesGalleryModal" role="dialog" aria-modal="true" aria-label="Mignardises – Simple &amp; Luxe">
-    <div class="gallery-card">
-      <div class="gallery-top">
-        <div><h3 id="mignardisesGalleryTitle">Mignardises – Simple &amp; Luxe</h3><p id="mignardisesGalleryIntro">Kleng Pâtisserien fir all Occasioun.</p></div>
-        <div class="gallery-actions">
-          <div class="gallery-lang" aria-label="Sprooch / Sprache / Langue / Idioma">
-            <button type="button" data-lang="lb" aria-label="Lëtzebuergesch">LU</button>
-            <button type="button" data-lang="de" aria-label="Deutsch">DE</button>
-            <button type="button" data-lang="fr" aria-label="Français">FR</button>
-            <button type="button" data-lang="pt" aria-label="Português">PT</button>
-          </div>
-          <button class="gallery-close" type="button" data-close aria-label="Schließen">×</button>
-        </div>
-      </div>
-      <div class="gallery-scroll"><div class="gallery-grid" id="mignardisesGalleryGrid"></div></div>
     </div>
   </div>
 
@@ -1376,10 +1359,10 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     const SAINT_HONORE_FRUIT_DESCRIPTION={lb:'Saint-Honoré mat frëschem Uebst an der Fëllung a frëschem Uebst uewendrop.',de:'Saint-Honoré mit frischem Obst in der Füllung und frischem Obst obenauf.',fr:'Saint-Honoré avec des fruits frais dans la garniture et sur le dessus.',pt:'Saint-Honoré com fruta fresca no recheio e por cima.'};
     const CAKE_FRUIT_LABELS={lb:{top:'Frëscht Uebst uewendrop',inside:'Frëscht Uebst bannendran'},de:{top:'Frisches Obst oben',inside:'Frisches Obst innen'},fr:{top:'Fruits frais dessus',inside:'Fruits frais à l’intérieur'},pt:{top:'Fruta fresca por cima',inside:'Fruta fresca no interior'}};
     const CAKE_TAB_LABELS={
-      lb:{patisserie:'Pâtisserie',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Gebuertsdag',humor:'Humorvoll',wedding:'Hochzäit',baptism:'Daf & Baby',communion:'Kommunioun',father:'Pappendag',christmas:'Chrëschtdag',newyear:'Silvester / Neit Joer',event:'Aner Uläss',more:'Méi weisen'},
-      de:{patisserie:'Pâtisserie',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Geburtstag',humor:'Humorvolle Torten',wedding:'Hochzeit',baptism:'Taufe & Baby',communion:'Kommunion',father:'Vatertag',christmas:'Weihnachten',newyear:'Silvester / Neujahr',event:'Weitere Anlässe',more:'Mehr anzeigen'},
-      fr:{patisserie:'Pâtisserie',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Anniversaire',humor:'Gâteaux humoristiques',wedding:'Mariage',baptism:'Baptême & bébé',communion:'Communion',father:'Fête des Pères',christmas:'Noël',newyear:'Nouvel An',event:'Autres occasions',more:'Voir plus'},
-      pt:{patisserie:'Pastelaria',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Aniversário',humor:'Bolos divertidos',wedding:'Casamento',baptism:'Batizado & bebé',communion:'Comunhão',father:'Dia do Pai',christmas:'Natal',newyear:'Passagem de Ano',event:'Outras ocasiões',more:'Mostrar mais'}
+      lb:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Gebuertsdag',humor:'Humorvoll',wedding:'Hochzäit',baptism:'Daf & Baby',communion:'Kommunioun',father:'Pappendag',christmas:'Chrëschtdag',newyear:'Silvester / Neit Joer',event:'Aner Uläss',more:'Méi weisen'},
+      de:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Geburtstag',humor:'Humorvolle Torten',wedding:'Hochzeit',baptism:'Taufe & Baby',communion:'Kommunion',father:'Vatertag',christmas:'Weihnachten',newyear:'Silvester / Neujahr',event:'Weitere Anlässe',more:'Mehr anzeigen'},
+      fr:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Anniversaire',humor:'Gâteaux humoristiques',wedding:'Mariage',baptism:'Baptême & bébé',communion:'Communion',father:'Fête des Pères',christmas:'Noël',newyear:'Nouvel An',event:'Autres occasions',more:'Voir plus'},
+      pt:{patisserie:'Pastelaria',mignardises:'Mignardises – Simple & Luxe',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Aniversário',humor:'Bolos divertidos',wedding:'Casamento',baptism:'Batizado & bebé',communion:'Comunhão',father:'Dia do Pai',christmas:'Natal',newyear:'Passagem de Ano',event:'Outras ocasiões',more:'Mostrar mais'}
     };
     // Geburtstagskuchen: echtes Foto aus der Bäcker-Jos-Pâtisserie.
     const BBJ_BAGGER_BIRTHDAY_INDEX=CAKE_IMAGES.length;
@@ -1468,6 +1451,13 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         const briochePhoto=VIEN_IMAGES[16];
         const briocheItem='<article class="gallery-item"><a href="'+briochePhoto+'" target="_blank" rel="noopener"><img src="'+briochePhoto+'" alt="'+briocheTitle+'" loading="lazy"></a><div class="gallery-copy"><h4>'+briocheTitle+'</h4></div></article>';
         g.innerHTML=baseItems+briocheItem+extraItems;
+        if(wrap)wrap.hidden=true;
+      }else if(cakeGalleryMode==='mignardises'){
+        const d=MIGNARDISES_COPY[lang]||MIGNARDISES_COPY.lb;
+        const photo='images/produkte/mignardises-simple-luxe-baecker-jos.webp';
+        if(t)t.textContent=labels.mignardises;
+        if(i)i.textContent=d.intro;
+        if(g)g.innerHTML='<article class="gallery-item"><a href="'+photo+'" target="_blank" rel="noopener"><img src="'+photo+'" alt="'+d.title+'" loading="lazy"></a><div class="gallery-copy"><h4>'+d.title+'</h4><p>'+d.description+'</p></div></article>';
         if(wrap)wrap.hidden=true;
       }else if(cakeGalleryMode==='mousses'){
         const d=PATISSERIE_GALLERY[lang]||PATISSERIE_GALLERY.lb;
@@ -2317,15 +2307,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       fr:{intro:'De délicates mignardises en versions Simple et Luxe, pour les fêtes, réceptions et pauses gourmandes.',title:'Assortiment de mignardises',description:'Une sélection variée de petites pâtisseries : mini-éclairs, tartelettes aux fruits, petits gâteaux à la crème et spécialités chocolatées.'},
       pt:{intro:'Pequenas especialidades de pastelaria nas versões Simple e Luxe, para festas, receções e momentos doces.',title:'Sortido de mignardises',description:'Uma seleção variada de pequenos doces de pastelaria, com mini-éclairs, tarteletes de fruta, bolos com creme e especialidades de chocolate.'}
     };
-    function renderMignardisesGallery(lang){
-      const d=MIGNARDISES_COPY[lang]||MIGNARDISES_COPY.lb;
-      const p=document.getElementById('mignardisesProductIntro'),t=document.getElementById('mignardisesGalleryTitle'),i=document.getElementById('mignardisesGalleryIntro'),g=document.getElementById('mignardisesGalleryGrid');
-      if(p)p.textContent=d.intro;
-      if(t)t.textContent='Mignardises – Simple & Luxe';
-      if(i)i.textContent=d.intro;
-      if(g)g.innerHTML=`<article class="gallery-item"><a href="images/produkte/mignardises-simple-luxe-baecker-jos.webp" target="_blank" rel="noopener"><img src="images/produkte/mignardises-simple-luxe-baecker-jos.webp" alt="${d.title}" loading="lazy"></a><div class="gallery-copy"><h4>${d.title}</h4><p>${d.description}</p></div></article>`;
-    }
-
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
@@ -2557,7 +2538,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       renderOne('sell','status-sell','status-sell-detail');
     }
 
-    function setLang(lang){document.documentElement.lang=lang==='pt'?'pt-PT':lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(T[lang]&&T[lang][k])el.textContent=T[lang][k]});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));renderNews(lang);renderBreadGallery(lang);renderCakeGallery(lang);renderVienGallery(lang);renderSeasonGallery(lang);renderSpecialtyGallery(lang);renderSnackGallery(lang);renderIceGallery(lang);renderMignardisesGallery(lang);renderOpeningStatus(lang);localStorage.setItem('bbj_lang',lang)}
+    function setLang(lang){document.documentElement.lang=lang==='pt'?'pt-PT':lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(T[lang]&&T[lang][k])el.textContent=T[lang][k]});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));renderNews(lang);renderBreadGallery(lang);renderCakeGallery(lang);renderVienGallery(lang);renderSeasonGallery(lang);renderSpecialtyGallery(lang);renderSnackGallery(lang);renderIceGallery(lang);renderOpeningStatus(lang);localStorage.setItem('bbj_lang',lang)}
     document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
     (()=> {
       const dot=document.getElementById('secretDot');
@@ -2599,7 +2580,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     document.querySelectorAll('[data-gallery="specialties"]').forEach(el=>{const open=()=>{specialtyGalleryMode=el.dataset.specialtyMode||'bamkuch';renderSpecialtyGallery(localStorage.getItem('bbj_lang')||'lb');specialtyGalleryModal.classList.add('open');document.body.classList.add('modal-open');nav.classList.remove('open')};el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
     document.querySelectorAll('[data-gallery="snacks"]').forEach(el=>{const open=()=>{snackGalleryMode='sandwiches';renderSnackGallery(localStorage.getItem('bbj_lang')||'lb');snackGalleryModal.classList.add('open');document.body.classList.add('modal-open');nav.classList.remove('open')};el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
     document.querySelectorAll('[data-gallery="ice"]').forEach(el=>{const open=()=>{iceGalleryModal.classList.add('open');document.body.classList.add('modal-open');nav.classList.remove('open')};el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
-    document.querySelectorAll('[data-gallery="mignardises"]').forEach(el=>{const open=()=>{renderMignardisesGallery(localStorage.getItem('bbj_lang')||'lb');document.getElementById('mignardisesGalleryModal').classList.add('open');document.body.classList.add('modal-open');nav.classList.remove('open')};el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
     function openModal(type){(type==='route'?routeModal:callModal).classList.add('open');document.body.classList.add('modal-open')}
     function closeModal(){document.querySelectorAll('.modal').forEach(m=>{m.classList.remove('open');const sc=m.querySelector('.gallery-scroll');if(sc)sc.scrollTop=0});document.body.classList.remove('modal-open')}
     document.querySelectorAll('[data-news-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();newsModal.classList.add('open');document.body.classList.add('modal-open');nav.classList.remove('open')}));document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.open)));
