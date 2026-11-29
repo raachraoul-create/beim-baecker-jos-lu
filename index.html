@@ -2464,6 +2464,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[UNICORN_JULIE_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved unicorn and rainbow birthday cake photograph.
+    const UNICORN_RAINBOW_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-einhorn-regenbogen.jpg');
+    CAKE_GROUPS.birthday.unshift(UNICORN_RAINBOW_BIRTHDAY_INDEX);
+    const UNICORN_RAINBOW_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagstaart mat Eenhar a Reebou','Rosa Gebuertsdagstaart mat enger modelléierter Eenharfigur, engem faarwege Reebou a giele Stären.'],
+      de:['Geburtstagstorte mit Einhorn und Regenbogen','Rosa Geburtstagstorte mit modelliertem Einhorn, buntem Regenbogen und gelben Sternen.'],
+      fr:['Gâteau d’anniversaire licorne et arc-en-ciel','Gâteau rose décoré d’une licorne modelée, d’un arc-en-ciel coloré et d’étoiles jaunes.'],
+      pt:['Bolo de aniversário com unicórnio e arco-íris','Bolo cor-de-rosa decorado com um unicórnio modelado, um arco-íris colorido e estrelas amarelas.']
+    };
+    for(const [language,item] of Object.entries(UNICORN_RAINBOW_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[UNICORN_RAINBOW_BIRTHDAY_INDEX]=item;
+    }
+
     // Approved birch bark wedding cake photograph.
     const BIRCH_WEDDING_INDEX=CAKE_IMAGES.length;
     CAKE_IMAGES.push('images/torten/hochzeitstorte-birkenholz-baecker-jos.webp');
