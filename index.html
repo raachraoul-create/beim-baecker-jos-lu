@@ -1926,7 +1926,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       const fields={sellFoodProductTitle:d.title,sellFoodProductIntro:d.intro,sellFoodGalleryTitle:d.title,sellFoodGalleryIntro:d.intro,sellFoodLocationLink:d.link};
       for(const [id,value] of Object.entries(fields)){const el=document.getElementById(id);if(el)el.textContent=value}
       const g=document.getElementById('sellFoodGalleryGrid');
-      if(g)g.innerHTML='<article class="gallery-item"><a href="images/snacks/sell-croissant-salat.webp" target="_blank" rel="noopener"><img src="images/snacks/sell-croissant-salat.webp" alt="'+d.name+'" loading="lazy"></a><div class="gallery-copy"><h4>'+d.name+'</h4><p>'+d.desc+'</p></div></article>';
+      if(g)g.innerHTML='<article class="gallery-item"><a href="images/snacks/sell-croissant-salat.webp" target="_blank" rel="noopener"><img src="images/snacks/sell-croissant-salat.webp" alt="'+d.name+'" loading="lazy"></a><div class="gallery-copy"><h4>'+d.name+'</h4><p>'+d.desc+'</p></div></article><article class="gallery-item"><a href="images/snacks/sell-panini.jpg" target="_blank" rel="noopener"><img src="images/snacks/sell-panini.jpg" alt="Panini" loading="lazy"></a><div class="gallery-copy"><h4>Panini</h4></div></article>';
     }
 
     function renderSnackGallery(lang){
