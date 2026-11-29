@@ -1921,12 +1921,19 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       fr:{title:'Sëll – Restauration',intro:'Ces plats sont proposés dans notre boutique de Saeul, 14A Haaptstrooss.',name:'Croissant salé au fromage et salade',desc:'Un croissant salé au fromage, accompagné d’une petite salade composée et présenté avec soin.',link:'Découvrir la restauration à Saeul'},
       pt:{title:'Sëll – Restauração',intro:'Estes pratos estão disponíveis na nossa loja de Saeul, 14A Haaptstrooss.',name:'Croissant salgado com queijo e salada',desc:'Um croissant salgado com queijo, acompanhado de uma pequena salada mista e apresentado com cuidado.',link:'Descobrir a restauração em Saeul'}
     };
+    const SELL_BREAKFAST_COPY={
+      lb:['Kaffi moies','E genossvolle Start an den Dag mat Brout, Spigelee, Uebstzalot, Jughurt, séissen Opstréicher, Kaffi an Orangëjus.'],
+      de:['Frühstück','Genussvoll in den Tag starten – mit Backwaren, Spiegelei, Obstsalat, Joghurt, süßen Aufstrichen, Kaffee und Orangensaft.'],
+      fr:['Petit-déjeuner','Commencez la journée avec du pain, un œuf au plat, une salade de fruits, du yaourt, des tartinables sucrés, du café et du jus d’orange.'],
+      pt:['Pequeno-almoço','Comece o dia com pão, ovo estrelado, salada de fruta, iogurte, doces para barrar, café e sumo de laranja.']
+    };
     function renderSellFoodGallery(lang){
+      const breakfast=SELL_BREAKFAST_COPY[lang]||SELL_BREAKFAST_COPY.lb;
       const d=SELL_FOOD_COPY[lang]||SELL_FOOD_COPY.lb;
       const fields={sellFoodProductTitle:d.title,sellFoodProductIntro:d.intro,sellFoodGalleryTitle:d.title,sellFoodGalleryIntro:d.intro,sellFoodLocationLink:d.link};
       for(const [id,value] of Object.entries(fields)){const el=document.getElementById(id);if(el)el.textContent=value}
       const g=document.getElementById('sellFoodGalleryGrid');
-      if(g)g.innerHTML='<article class="gallery-item"><a href="images/snacks/sell-croissant-salat.webp" target="_blank" rel="noopener"><img src="images/snacks/sell-croissant-salat.webp" alt="'+d.name+'" loading="lazy"></a><div class="gallery-copy"><h4>'+d.name+'</h4><p>'+d.desc+'</p></div></article><article class="gallery-item"><a href="images/snacks/sell-panini.jpg" target="_blank" rel="noopener"><img src="images/snacks/sell-panini.jpg" alt="Panini" loading="lazy"></a><div class="gallery-copy"><h4>Panini</h4></div></article><article class="gallery-item"><a href="images/snacks/sell-panini-salat.jpg" target="_blank" rel="noopener"><img src="images/snacks/sell-panini-salat.jpg" alt="Panini" loading="lazy"></a><div class="gallery-copy"><h4>Panini</h4></div></article>';
+      if(g)g.innerHTML='<article class="gallery-item"><a href="images/snacks/sell-croissant-salat.webp" target="_blank" rel="noopener"><img src="images/snacks/sell-croissant-salat.webp" alt="'+d.name+'" loading="lazy"></a><div class="gallery-copy"><h4>'+d.name+'</h4><p>'+d.desc+'</p></div></article><article class="gallery-item"><a href="images/snacks/sell-panini.jpg" target="_blank" rel="noopener"><img src="images/snacks/sell-panini.jpg" alt="Panini" loading="lazy"></a><div class="gallery-copy"><h4>Panini</h4></div></article><article class="gallery-item"><a href="images/snacks/sell-panini-salat.jpg" target="_blank" rel="noopener"><img src="images/snacks/sell-panini-salat.jpg" alt="Panini" loading="lazy"></a><div class="gallery-copy"><h4>Panini</h4></div></article><article class="gallery-item"><a href="images/snacks/sell-fruehstueck.jpg" target="_blank" rel="noopener"><img src="images/snacks/sell-fruehstueck.jpg" alt="'+breakfast[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+breakfast[0]+'</h4><p>'+breakfast[1]+'</p></div></article>';
     }
 
     function renderSnackGallery(lang){
