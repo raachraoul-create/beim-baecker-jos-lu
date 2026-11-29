@@ -493,6 +493,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
               <select id="cakeGallerySelect">
                 <option value="patisserie">Pâtisserie</option>
                 <option value="mignardises">Mignardises – Simple &amp; Luxe</option>
+                <option value="macarons">Macarons</option>
                 <option value="mousses">Mousses</option>
                 <option value="saint">Saint-Honoré</option>
                 <option value="birthday">Gebuertsdag</option>
@@ -510,6 +511,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
           <div class="gallery-tabs" id="cakeGalleryTabs">
             <button class="gallery-tab active" type="button" data-cake-mode="patisserie">Pâtisserie</button>
             <button class="gallery-tab" type="button" data-cake-mode="mignardises">Mignardises – Simple &amp; Luxe</button>
+            <button class="gallery-tab" type="button" data-cake-mode="macarons">Macarons</button>
             <button class="gallery-tab" type="button" data-cake-mode="mousses">Mousses</button>
             <button class="gallery-tab" type="button" data-cake-mode="saint">Saint-Honoré</button>
             <button class="gallery-tab" type="button" data-cake-mode="birthday">Gebuertsdag</button>
@@ -1366,10 +1368,10 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     const SAINT_HONORE_FRUIT_DESCRIPTION={lb:'Saint-Honoré mat frëschem Uebst an der Fëllung a frëschem Uebst uewendrop.',de:'Saint-Honoré mit frischem Obst in der Füllung und frischem Obst obenauf.',fr:'Saint-Honoré avec des fruits frais dans la garniture et sur le dessus.',pt:'Saint-Honoré com fruta fresca no recheio e por cima.'};
     const CAKE_FRUIT_LABELS={lb:{top:'Frëscht Uebst uewendrop',inside:'Frëscht Uebst bannendran'},de:{top:'Frisches Obst oben',inside:'Frisches Obst innen'},fr:{top:'Fruits frais dessus',inside:'Fruits frais à l’intérieur'},pt:{top:'Fruta fresca por cima',inside:'Fruta fresca no interior'}};
     const CAKE_TAB_LABELS={
-      lb:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Gebuertsdag',humor:'Humorvoll',wedding:'Hochzäit',baptism:'Daf & Baby',communion:'Kommunioun',father:'Pappendag',christmas:'Chrëschtdag',newyear:'Silvester / Neit Joer',event:'Aner Uläss',more:'Méi weisen'},
-      de:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Geburtstag',humor:'Humorvolle Torten',wedding:'Hochzeit',baptism:'Taufe & Baby',communion:'Kommunion',father:'Vatertag',christmas:'Weihnachten',newyear:'Silvester / Neujahr',event:'Weitere Anlässe',more:'Mehr anzeigen'},
-      fr:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Anniversaire',humor:'Gâteaux humoristiques',wedding:'Mariage',baptism:'Baptême & bébé',communion:'Communion',father:'Fête des Pères',christmas:'Noël',newyear:'Nouvel An',event:'Autres occasions',more:'Voir plus'},
-      pt:{patisserie:'Pastelaria',mignardises:'Mignardises – Simple & Luxe',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Aniversário',humor:'Bolos divertidos',wedding:'Casamento',baptism:'Batizado & bebé',communion:'Comunhão',father:'Dia do Pai',christmas:'Natal',newyear:'Passagem de Ano',event:'Outras ocasiões',more:'Mostrar mais'}
+      lb:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',macarons:'Macarons',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Gebuertsdag',humor:'Humorvoll',wedding:'Hochzäit',baptism:'Daf & Baby',communion:'Kommunioun',father:'Pappendag',christmas:'Chrëschtdag',newyear:'Silvester / Neit Joer',event:'Aner Uläss',more:'Méi weisen'},
+      de:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',macarons:'Macarons',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Geburtstag',humor:'Humorvolle Torten',wedding:'Hochzeit',baptism:'Taufe & Baby',communion:'Kommunion',father:'Vatertag',christmas:'Weihnachten',newyear:'Silvester / Neujahr',event:'Weitere Anlässe',more:'Mehr anzeigen'},
+      fr:{patisserie:'Pâtisserie',mignardises:'Mignardises – Simple & Luxe',macarons:'Macarons',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Anniversaire',humor:'Gâteaux humoristiques',wedding:'Mariage',baptism:'Baptême & bébé',communion:'Communion',father:'Fête des Pères',christmas:'Noël',newyear:'Nouvel An',event:'Autres occasions',more:'Voir plus'},
+      pt:{patisserie:'Pastelaria',mignardises:'Mignardises – Simple & Luxe',macarons:'Macarons',mousses:'Mousses',saint:'Saint-Honoré',birthday:'Aniversário',humor:'Bolos divertidos',wedding:'Casamento',baptism:'Batizado & bebé',communion:'Comunhão',father:'Dia do Pai',christmas:'Natal',newyear:'Passagem de Ano',event:'Outras ocasiões',more:'Mostrar mais'}
     };
     // Geburtstagskuchen: echtes Foto aus der Bäcker-Jos-Pâtisserie.
     const BBJ_BAGGER_BIRTHDAY_INDEX=CAKE_IMAGES.length;
@@ -1458,6 +1460,13 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         const briochePhoto=VIEN_IMAGES[16];
         const briocheItem='<article class="gallery-item"><a href="'+briochePhoto+'" target="_blank" rel="noopener"><img src="'+briochePhoto+'" alt="'+briocheTitle+'" loading="lazy"></a><div class="gallery-copy"><h4>'+briocheTitle+'</h4></div></article>';
         g.innerHTML=baseItems+briocheItem+extraItems;
+        if(wrap)wrap.hidden=true;
+      }else if(cakeGalleryMode==='macarons'){
+        const photo='images/patisserie/macaron-baecker-jos.webp';
+        const intro={lb:'Entdeckt eis Macarons.',de:'Entdecken Sie unsere Macarons.',fr:'Découvrez nos macarons.',pt:'Descubra os nossos macarons.'}[lang]||'Entdeckt eis Macarons.';
+        if(t)t.textContent=labels.macarons;
+        if(i)i.textContent=intro;
+        if(g)g.innerHTML='<article class="gallery-item"><a href="'+photo+'" target="_blank" rel="noopener"><img src="'+photo+'" alt="Macaron" loading="lazy"></a><div class="gallery-copy"><h4>Macaron</h4></div></article>';
         if(wrap)wrap.hidden=true;
       }else if(cakeGalleryMode==='mignardises'){
         const d=MIGNARDISES_COPY[lang]||MIGNARDISES_COPY.lb;
