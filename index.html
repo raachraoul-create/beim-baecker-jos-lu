@@ -2348,6 +2348,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[FARM_ANIMALS_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved beehive-themed 70th birthday cake photograph.
+    const BEEHIVE_70_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstag-bienenkorb-70.jpg');
+    CAKE_GROUPS.birthday.unshift(BEEHIVE_70_BIRTHDAY_INDEX);
+    const BEEHIVE_70_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch a Form vun engem Beiekorball','Eng individuell gestalt Gebuertsdagstaart fir de 70. Gebuertsdag mat gieler Beiekorball-Dekoratioun, klenge Beien a perséinlechem Schrëftzuch.'],
+      de:['Geburtstagstorte in Bienenkorbform','Individuell gestaltete Torte zum 70. Geburtstag mit gelbem Bienenkorb, liebevoll modellierten Bienen, Blättern und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire en forme de ruche','Gâteau personnalisé pour un 70e anniversaire, en forme de ruche jaune avec petites abeilles, feuilles et inscription personnalisée.'],
+      pt:['Bolo de aniversário em forma de colmeia','Bolo personalizado para o 70.º aniversário, em forma de colmeia amarela, com pequenas abelhas, folhas e inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(BEEHIVE_70_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[BEEHIVE_70_BIRTHDAY_INDEX]=item;
+    }
+
     // Approved birch bark wedding cake photograph.
     const BIRCH_WEDDING_INDEX=CAKE_IMAGES.length;
     CAKE_IMAGES.push('images/torten/hochzeitstorte-birkenholz-baecker-jos.webp');
