@@ -2194,6 +2194,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[BEACH_CAMPER_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved music-themed 50th birthday cake photograph.
+    const MUSIC_FIFTY_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-musik-50-baecker-jos.webp');
+    CAKE_GROUPS.birthday.unshift(MUSIC_FIFTY_BIRTHDAY_INDEX);
+    const MUSIC_FIFTY_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagskuch fir de 50. Gebuertsdag mat Museksmotiv','Eng individuell gestalt Gebuertsdagstaart mat der Zuel 50, faarwege Blummen, engem modelléierte Museksinstrument a feiner Schockelasdekoratioun.'],
+      de:['Torte zum 50. Geburtstag mit Musikmotiv','Individuell gestaltete Geburtstagstorte mit der Zahl 50, farbenfrohen Blüten, einem modellierten Musikinstrument und feinen Schokoladenverzierungen.'],
+      fr:['Gâteau de 50e anniversaire sur le thème de la musique','Gâteau personnalisé avec le nombre 50, des fleurs colorées, un instrument de musique modelé et de fines décorations en chocolat.'],
+      pt:['Bolo de 50.º aniversário com tema musical','Bolo de aniversário personalizado com o número 50, flores coloridas, um instrumento musical modelado e delicadas decorações de chocolate.']
+    };
+    for(const [language,item] of Object.entries(MUSIC_FIFTY_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[MUSIC_FIFTY_BIRTHDAY_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
