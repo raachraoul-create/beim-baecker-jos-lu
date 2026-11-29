@@ -2506,6 +2506,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[SC_ELL_50_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved Mediterranean house birthday cake photograph.
+    const MEDITERRANEAN_HOUSE_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/geburtstagstorte-mediterranes-haus-18.jpg');
+    CAKE_GROUPS.birthday.unshift(MEDITERRANEAN_HOUSE_BIRTHDAY_INDEX);
+    const MEDITERRANEAN_HOUSE_BIRTHDAY_TEXT={
+      lb:['Gebuertsdagstaart mam mediterranen Hausmotiv','Eng zweestäckeg Taart mat bloem Fënsterlueden, rosa Blummen an engem perséinleche Schrëftzuch.'],
+      de:['Geburtstagstorte mit mediterranem Hausmotiv','Zweistöckige Geburtstagstorte mit blauen Fensterläden, rosa Blüten und persönlicher Beschriftung.'],
+      fr:['Gâteau d’anniversaire au motif de maison méditerranéenne','Gâteau à deux étages avec volets bleus, fleurs roses et inscription personnalisée.'],
+      pt:['Bolo de aniversário com motivo de casa mediterrânica','Bolo de dois andares com portadas azuis, flores cor-de-rosa e inscrição personalizada.']
+    };
+    for(const [language,item] of Object.entries(MEDITERRANEAN_HOUSE_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[MEDITERRANEAN_HOUSE_BIRTHDAY_INDEX]=item;
+    }
+
     // Approved birch bark wedding cake photograph.
     const BIRCH_WEDDING_INDEX=CAKE_IMAGES.length;
     CAKE_IMAGES.push('images/torten/hochzeitstorte-birkenholz-baecker-jos.webp');
