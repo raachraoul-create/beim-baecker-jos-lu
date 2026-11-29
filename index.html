@@ -2492,6 +2492,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[ARDENNER_100_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved SC Ell 50th anniversary cake photograph.
+    const SC_ELL_50_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/jubilaeumstorte-sc-ell-50.jpg');
+    CAKE_GROUPS.birthday.unshift(SC_ELL_50_BIRTHDAY_INDEX);
+    const SC_ELL_50_BIRTHDAY_TEXT={
+      lb:['Jubiläumstaart – 50 Joer SC Ell','Eng individuell gestalt Taart mam Veräinsmotiv, Fussballschong an de Joreszuelen 1971–2021.'],
+      de:['Jubiläumstorte – 50 Jahre SC Ell','Individuell gestaltete Torte mit Vereinsmotiv, Fußballschuhen und den Jahreszahlen 1971–2021.'],
+      fr:['Gâteau du 50e anniversaire – SC Ell','Gâteau personnalisé avec motif du club, chaussures de football et les dates 1971–2021.'],
+      pt:['Bolo do 50.º aniversário – SC Ell','Bolo personalizado com motivo do clube, chuteiras e as datas 1971–2021.']
+    };
+    for(const [language,item] of Object.entries(SC_ELL_50_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[SC_ELL_50_BIRTHDAY_INDEX]=item;
+    }
+
     // Approved birch bark wedding cake photograph.
     const BIRCH_WEDDING_INDEX=CAKE_IMAGES.length;
     CAKE_IMAGES.push('images/torten/hochzeitstorte-birkenholz-baecker-jos.webp');
