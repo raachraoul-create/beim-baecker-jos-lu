@@ -1029,6 +1029,13 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       PATISSERIE_GALLERY[lang].items.push(item);
     });
 
+    // Product name pending confirmation; deliberately show only a question mark.
+    const FROG_PASTRY_INDEX=PATISSERIE_IMAGES.length;
+    PATISSERIE_IMAGES.push('images/patisserie/frosch-baecker-jos.webp');
+    for(const language of ['lb','de','fr','pt']){
+      PATISSERIE_GALLERY[language].items[FROG_PASTRY_INDEX]=['?',''];
+    }
+
     const CAKE_GALLERY={
       lb:{title:'Pâtisserie & Taarte',intro:'Handgemaachten Taarte fir besonnesch Momenter – frësch aus eiser Backstuff, mat vill Suergfalt dekoréiert a passend fir Gebuertsdag, Familljefest, Pappendag oder ganz perséinlech Geleeënheeten.',items:[
         ["Bottercrème-Kuch mat Pralinnen", "Feine Bottercrème-Kuch mat dekorative Pralinnen an eleganter Dekoratioun – suergfälteg gestalt fir e besonnesche Genossmoment."],
