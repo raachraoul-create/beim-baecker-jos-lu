@@ -1492,7 +1492,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         const d=CAKE_GALLERY[lang]||CAKE_GALLERY.lb;
         const indices=CAKE_GROUPS[cakeGalleryMode]||CAKE_GROUPS.saint;
         const visible=indices.slice(0,cakeVisibleCount);
-        g.innerHTML=visible.map(n=>{const x=d.items[n];const title=(CAKE_TITLE_OVERRIDES[lang]||{})[n]||x[0];const desc=((cakeGalleryMode==='humor')||(cakeGalleryMode==='birthday'&&(n===21||n===38||n===58||n===60||n===FUSSBALL_VEREINSWAPPEN_INDEX||n===RENNAUTO_COLIN_INDEX||n===FOTOTORTE_RASTA_18_INDEX))||(cakeGalleryMode==='baptism'&&n===59)||(cakeGalleryMode==='wedding'&&n===61)||(cakeGalleryMode==='event'&&n===NAKED_CAKE_ROSEN_INDEX))&&x[1]?'<p>'+x[1]+'</p>':'';return '<article class="gallery-item"><a href="'+CAKE_IMAGES[n]+'" target="_blank" rel="noopener"><img src="'+CAKE_IMAGES[n]+'" alt="'+title+'" loading="lazy"></a><div class="gallery-copy"><h4>'+title+'</h4>'+desc+'</div></article>'}).join('');
+        g.innerHTML=visible.map(n=>{const x=d.items[n];const title=(CAKE_TITLE_OVERRIDES[lang]||{})[n]||x[0];const desc=((cakeGalleryMode==='humor')||(cakeGalleryMode==='birthday'&&(n===21||n===38||n===58||n===60||n===FUSSBALL_VEREINSWAPPEN_INDEX||n===RENNAUTO_COLIN_INDEX||n===FOTOTORTE_RASTA_18_INDEX))||(cakeGalleryMode==='baptism'&&n===59)||(cakeGalleryMode==='wedding'&&(n===61||n===BAMKUCH_WEDDING_INDEX))||(cakeGalleryMode==='event'&&n===NAKED_CAKE_ROSEN_INDEX))&&x[1]?'<p>'+x[1]+'</p>':'';return '<article class="gallery-item"><a href="'+CAKE_IMAGES[n]+'" target="_blank" rel="noopener"><img src="'+CAKE_IMAGES[n]+'" alt="'+title+'" loading="lazy"></a><div class="gallery-copy"><h4>'+title+'</h4>'+desc+'</div></article>'}).join('');
         if(more)more.textContent=labels.more;
         if(wrap)wrap.hidden=cakeVisibleCount>=indices.length;
       }
@@ -1579,6 +1579,12 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       fr:['Bamkuch traditionnel glacé','Bamkuch cuit couche après couche, à la forme caractéristique et délicatement glacé.'],
       pt:['Bamkuch tradicional com cobertura','Bamkuch cozido camada após camada, com a sua forma característica e uma delicada cobertura.']
     };
+    const BAMKUCH_WEDDING={
+      lb:['Bamkuch fir d’Hochzäit','Traditionelle Bamkuch mat engem Brautkoppel als Dekoratioun, enger wäisser Schleef a rosa Blummen – fir e besonneschen Dag.'],
+      de:['Baumkuchen zur Hochzeit','Traditioneller Baumkuchen mit Brautpaar, weißer Schleife und rosafarbenem Blumendekor – festlich gestaltet für den besonderen Tag.'],
+      fr:['Bamkuch de mariage','Bamkuch traditionnel décoré d’un couple de mariés, d’un ruban blanc et de fleurs roses, pour un jour exceptionnel.'],
+      pt:['Bamkuch de casamento','Bamkuch tradicional decorado com um casal de noivos, um laço branco e flores cor-de-rosa, para um dia especial.']
+    };
     function renderSpecialtyGallery(lang){
       const d=SPECIALTY_GALLERY[lang]||SPECIALTY_GALLERY.lb;
       const tabs=SPECIALTY_TAB_LABELS[lang]||SPECIALTY_TAB_LABELS.lb;
@@ -1600,7 +1606,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       const photo=(src,item)=>'<article class="gallery-item"><a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="'+item[0]+'" loading="lazy"></a><div class="gallery-copy"><h4>'+item[0]+'</h4><p>'+item[1]+'</p></div></article>';
       let entries=[];
       if(specialtyGalleryMode==='bamkuch'){
-        entries=[[SPECIALTY_IMAGES[0],d.items[0]],['images/spezialitaeten/bamkuch.webp',BAMKUCH_VARIANTS[lang]||BAMKUCH_VARIANTS.lb],['images/spezialitaeten/bamkuch-herstellung.webp',BAMKUCH_PRODUCTION[lang]||BAMKUCH_PRODUCTION.lb],['images/spezialitaeten/bamkuch-backvorgang.webp',BAMKUCH_BAKING[lang]||BAMKUCH_BAKING.lb],['images/spezialitaeten/bamkuch-schokoladenstuecke.webp',BAMKUCH_CHOCOLATE_PIECES[lang]||BAMKUCH_CHOCOLATE_PIECES.lb],['images/spezialitaeten/bamkuch-glasiert.webp',BAMKUCH_GLAZED[lang]||BAMKUCH_GLAZED.lb]];
+        entries=[[SPECIALTY_IMAGES[0],d.items[0]],['images/spezialitaeten/bamkuch.webp',BAMKUCH_VARIANTS[lang]||BAMKUCH_VARIANTS.lb],['images/spezialitaeten/bamkuch-herstellung.webp',BAMKUCH_PRODUCTION[lang]||BAMKUCH_PRODUCTION.lb],['images/spezialitaeten/bamkuch-backvorgang.webp',BAMKUCH_BAKING[lang]||BAMKUCH_BAKING.lb],['images/spezialitaeten/bamkuch-schokoladenstuecke.webp',BAMKUCH_CHOCOLATE_PIECES[lang]||BAMKUCH_CHOCOLATE_PIECES.lb],['images/spezialitaeten/bamkuch-glasiert.webp',BAMKUCH_GLAZED[lang]||BAMKUCH_GLAZED.lb],['images/spezialitaeten/bamkuch-hochzeit.webp',BAMKUCH_WEDDING[lang]||BAMKUCH_WEDDING.lb]];
       }else if(specialtyGalleryMode==='crochet'){
         entries=[[SPECIALTY_IMAGES[2],d.items[2]]];
       }else if(specialtyGalleryMode==='misc'){
@@ -2370,6 +2376,14 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       fr:{intro:'De délicates mignardises en versions Simple et Luxe, pour les fêtes, réceptions et pauses gourmandes.',title:'Assortiment de mignardises',description:'Une sélection variée de petites pâtisseries : mini-éclairs, tartelettes aux fruits, petits gâteaux à la crème et spécialités chocolatées.'},
       pt:{intro:'Pequenas especialidades de pastelaria nas versões Simple e Luxe, para festas, receções e momentos doces.',title:'Sortido de mignardises',description:'Uma seleção variada de pequenos doces de pastelaria, com mini-éclairs, tarteletes de fruta, bolos com creme e especialidades de chocolate.'}
     };
+    // Reuse the same approved wedding Bamkuch photo in both relevant galleries.
+    const BAMKUCH_WEDDING_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/spezialitaeten/bamkuch-hochzeit.webp');
+    CAKE_GROUPS.wedding.unshift(BAMKUCH_WEDDING_INDEX);
+    for(const [language,item] of Object.entries(BAMKUCH_WEDDING)){
+      CAKE_GALLERY[language].items[BAMKUCH_WEDDING_INDEX]=item;
+    }
+
     function renderIceGallery(lang){
       const d=ICE_GALLERY[lang]||ICE_GALLERY.lb;
       const t=document.getElementById('iceGalleryTitle'),i=document.getElementById('iceGalleryIntro'),g=document.getElementById('iceGalleryGrid');
