@@ -2478,6 +2478,20 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_GALLERY[language].items[UNICORN_RAINBOW_BIRTHDAY_INDEX]=item;
     }
 
+    // Approved Ardenner centenary cake photograph.
+    const ARDENNER_100_BIRTHDAY_INDEX=CAKE_IMAGES.length;
+    CAKE_IMAGES.push('images/torten/jubilaeumstorte-ardenner-100.jpg');
+    CAKE_GROUPS.birthday.unshift(ARDENNER_100_BIRTHDAY_INDEX);
+    const ARDENNER_100_BIRTHDAY_TEXT={
+      lb:['Jubiläumstaart – Lëtzebuerger Ardenner, 100 Joer','Eng individuell gestalt Jubiläumstaart mat engem Päerdsmotiv a feiner Schockelasdekoratioun.'],
+      de:['Jubiläumstorte – Lëtzebuerger Ardenner, 100 Jahre','Individuell gestaltete Jubiläumstorte mit Pferdemotiv und feinen Schokoladenverzierungen.'],
+      fr:['Gâteau du centenaire – Lëtzebuerger Ardenner','Gâteau de célébration personnalisé avec un motif de cheval et de fines décorations en chocolat.'],
+      pt:['Bolo do centenário – Lëtzebuerger Ardenner','Bolo comemorativo personalizado com motivo de cavalo e delicadas decorações de chocolate.']
+    };
+    for(const [language,item] of Object.entries(ARDENNER_100_BIRTHDAY_TEXT)){
+      CAKE_GALLERY[language].items[ARDENNER_100_BIRTHDAY_INDEX]=item;
+    }
+
     // Approved birch bark wedding cake photograph.
     const BIRCH_WEDDING_INDEX=CAKE_IMAGES.length;
     CAKE_IMAGES.push('images/torten/hochzeitstorte-birkenholz-baecker-jos.webp');
