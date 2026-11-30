@@ -9,7 +9,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
   window.location.replace(target);
 }
 </script>
-  <meta name="bbj-build" content="20261107-privacy-and-imprint">
+  <meta name="bbj-build" content="20261130-feierdeeg-2026">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#c9151e">
@@ -206,7 +206,22 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       setTimeout(() => window.scrollTo(0, 0), 250);
     });
   </script>
-</head>
+<style>
+#holidayCatalog[hidden],[data-holiday-target][hidden]{display:none!important}
+#holidayCatalog{padding:10px 12px;color:#2a211c;text-align:left}
+.holiday-info{padding:16px;background:#fff9f2;border:1px solid #ead8c4;border-radius:16px;margin:12px 0}
+.holiday-info p{margin:8px 0;line-height:1.55}.holiday-info a{color:#a30e17;font-weight:800}
+.holiday-pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.holiday-pills .btn{font-size:13px;padding:8px 12px;min-height:38px;white-space:normal}
+.holiday-category{padding:14px 0;scroll-margin-top:12px}.holiday-category h3{margin:0 0 12px;color:#9e1018;font-size:23px}
+.holiday-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.holiday-item{min-width:0;background:#fff;border:1px solid #ead8c4;border-radius:16px;padding:14px;overflow-wrap:anywhere}
+.holiday-item h4{margin:0 0 8px;font-size:18px}.holiday-item p{margin:6px 0;font-size:14px;color:#655a52;line-height:1.5}
+.holiday-item img{width:100%;height:145px;object-fit:contain;background:#fff;border-radius:8px;margin-bottom:8px}
+.holiday-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid #eee3d7;align-items:center;font-size:14px}
+.holiday-three{grid-template-columns:minmax(0,1fr) auto auto}.holiday-row strong{color:#9e1018;white-space:nowrap}.holiday-three b{text-align:right;font-size:12px}
+[data-holiday-target]{margin:8px 0 0;white-space:normal}
+@media(max-width:620px){.holiday-grid{grid-template-columns:1fr}#holidayCatalog{padding:5px}.holiday-item{padding:12px}.holiday-row{font-size:13px}.holiday-category h3{font-size:20px}}
+</style></head>
 <body>
   <div class="topline">
     <div class="container">
@@ -450,6 +465,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
         <a id="eventImageLink" href="pappendag-2026-preisliste.jpg" target="_blank" rel="noopener">
           <img id="eventImage" src="pappendag-2026-preisliste.jpg" alt="Pappendag 2026 Präislëscht - Beim Bäcker Jos">
         </a>
+        <div id="holidayCatalog" hidden></div>
         <div class="event-detail-card" id="eventDetailCard">
           <div class="event-icon" id="eventDetailIcon">🎉</div>
           <h3 id="eventDetailTitle">Aktuell News</h3>
@@ -488,7 +504,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       <div class="gallery-top">
         <div>
           <h3 id="cakeGalleryTitle">Pâtisserie & Taarte</h3>
-          <p id="cakeGalleryIntro">Ausgewählte Arbeiten aus unserer Backstube.</p>
+          <p id="cakeGalleryIntro">Ausgewählte Arbeiten aus unserer Backstube.</p><button class="btn light" type="button" data-holiday-target="xmas" hidden>Feierdeeg 2026/2027</button>
           <div class="cake-mobile-toolbar">
             <div class="gallery-lang cake-mobile-lang" aria-label="Sprooch / Sprache / Langue / Idioma">
               <button type="button" data-lang="lb" aria-label="Lëtzebuergesch">LU</button>
@@ -558,7 +574,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
   <div class="modal gallery-modal" id="specialtyGalleryModal" role="dialog" aria-modal="true" aria-label="Bamkuch & Spezialitéiten">
     <div class="gallery-card">
       <div class="gallery-top">
-        <div><h3 id="specialtyGalleryTitle">Bamkuch & Spezialitéiten</h3><p id="specialtyGalleryIntro">Charakteristesch Spezialitéiten aus eiser Backstuff.</p></div>
+        <div><h3 id="specialtyGalleryTitle">Bamkuch & Spezialitéiten</h3><p id="specialtyGalleryIntro">Charakteristesch Spezialitéiten aus eiser Backstuff.</p><button class="btn light" type="button" data-holiday-target="sweet" hidden>Feierdeeg 2026/2027</button></div>
         <div class="gallery-actions">
           <div class="gallery-lang" aria-label="Sprooch / Sprache / Langue / Idioma">
             <button type="button" data-lang="lb" aria-label="Lëtzebuergesch">LU</button>
@@ -601,7 +617,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
   <div class="modal gallery-modal" id="seasonGalleryModal" role="dialog" aria-modal="true" aria-label="Saison">
     <div class="gallery-card">
       <div class="gallery-top">
-        <div><h3 id="seasonGalleryTitle">Saison</h3><p id="seasonGalleryIntro"></p></div>
+        <div><h3 id="seasonGalleryTitle">Saison</h3><p id="seasonGalleryIntro"></p><button class="btn light" type="button" data-holiday-target="nik" hidden>Feierdeeg 2026/2027</button></div>
         <div class="gallery-actions">
           <div class="gallery-lang" aria-label="Sprooch / Sprache / Langue / Idioma">
             <button type="button" data-lang="lb" aria-label="Lëtzebuergesch">LU</button>
@@ -621,7 +637,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       <div class="gallery-top">
         <div>
           <h3 id="snackGalleryTitle">Snacks, Sandwiches & Catering</h3>
-          <p id="snackGalleryIntro">Frisch vorbereitet und übersichtlich nach Bereich sortiert.</p>
+          <p id="snackGalleryIntro">Frisch vorbereitet und übersichtlich nach Bereich sortiert.</p><button class="btn light" type="button" data-holiday-target="cater" hidden>Feierdeeg 2026/2027</button>
           <div class="gallery-tabs" id="snackGalleryTabs">
             <button class="gallery-tab active" type="button" data-snack-mode="sandwiches">Sandwiches & Wraps</button>
             <button class="gallery-tab" type="button" data-snack-mode="fingerfood">Canapés & Fingerfood</button>
@@ -645,7 +661,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
   <div class="modal gallery-modal" id="iceGalleryModal" role="dialog" aria-modal="true" aria-label="Glace & Séisses">
     <div class="gallery-card">
       <div class="gallery-top">
-        <div><h3 id="iceGalleryTitle">Hausgemaachten Glace</h3><p id="iceGalleryIntro">Vun der Produktioun bis an d’Verpakung: en Abléck an eis Aarbecht.</p></div>
+        <div><h3 id="iceGalleryTitle">Hausgemaachten Glace</h3><p id="iceGalleryIntro">Vun der Produktioun bis an d’Verpakung: en Abléck an eis Aarbecht.</p><button class="btn light" type="button" data-holiday-target="ice" hidden>Feierdeeg 2026/2027</button></div>
         <div class="gallery-actions">
           <div class="gallery-lang" aria-label="Sprooch / Sprache / Langue / Idioma">
             <button type="button" data-lang="lb" aria-label="Lëtzebuergesch">LU</button>
@@ -2611,6 +2627,37 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       if(g)g.innerHTML=d.items.map((x,n)=>`<article class="gallery-item"><a href="${ICE_IMAGES[n]}" target="_blank" rel="noopener"><img src="${ICE_IMAGES[n]}" alt="${x[0]}" loading="lazy"></a><div class="gallery-copy"><h4>${x[0]}</h4><p>${x[1]}</p></div></article>`).join('');
     }
 
+
+const BBJ_HOLIDAY_ROWS=[["nik","Boxemännchen","Kleng|2,10 €|2,20 €;Duebel|2,90 €|3,00 €;Duebel Schokolat|3,50 €|3,50 €;± 250 g|5,90 €|6,00 €;± 250 g Schoko|6,50 €|6,60 €;± 500 g|10,90 €|11,00 €;± 500 g Schoko|11,90 €|12,00 €;± 1000 g|19,90 €|20,00 €;± 1000 g Schoko|22,90 €|23,00 €","images/teilchen/boxemaennchen.webp"],["sweet","Petits-Fours","300 g|17,70 €;500 g|29,50 €"],["sweet","Knippecher","250 g|17,25 €;500 g|34,50 €"],["sweet","Stollen","Fruits confits · kleng|19,00 €;Fruits confits · grouss|24,40 €;Fruits confits & Marzipan · kleng|24,40 €;Fruits confits & Marzipan · grouss|28,50 €"],["sweet","Miniardises assorties","24 pcs|49,90 €"],["xmas","St Honoré Brownie","6–8 pers.|45,00 €"],["xmas","Mousse Café-Caramel","4 pers.|22,40 €;6 pers.|33,60 €"],["xmas","Bottercrème Bûche","4 pers. · ± 15 cm|;6 pers. · ± 25 cm|;8 pers. · ± 40 cm|;10 pers. · ± 45 cm|",null,"Vanill · Mocca · Schokela · Erdbier · Pistache · Grand Marnier · Praliné"],["xmas","Mousse Bûche · 4 / 6 pers.","Erdbier|5,20 € / pers.;Framboise|5,20 € / pers.;Duo Schokela|5,20 € / pers.;Bamkuch Rhum|5,60 € / pers.;Tunnel Noisette|5,60 € / pers."],["xmas","St Honoré","4 pers.|26,75 €;6 pers.|37,40 €;12 pers.|51,75 €"],["xmas","Schwarzwälder","4 pers.|29,95 €;6 pers.|41,70 €;12 pers.|52,40 €"],["xmas","Charlotte Fruits Rouges","6 pers.|37,40 €"],["nye","Sylvesterschwengchen","8–10 pers.|65,00 €",null,"Bottercrème Vanill / Mocca · méi grouss Taillë op Ufro"],["nye","Sylvesterkalenner","4 / 6 / 8 / 10 / 12 … 100 pers.|",null,"Mousse / Bottercrème · all Goûten"],["ice","Iglu – Glacé Meringue","10 pers.|72,00 €"],["ice","Omelette Norvégienne","5 pers.|30,00 €"],["ice","Schneimännchen","10 pers.|72,00 €"],["ice","Bûche Glace","10 pers.|39,00 €"],["ice","Liter Glacen","Vanill|17,00 €;Mocca|17,00 €;Aerd bier|18,00 €;Schokela|18,00 €;Framboise|18,00 €;Banane|18,00 €;Pistache|19,00 €;Mango|18,00 €;Walnuss|20,00 €;Citron|17,00 €"],["cater","Pain Surprise · Simple","72 pcs|55,00 €;96 pcs|94,60 €",null,"Salami · Kéis · réien a gekachten Ham"],["cater","Pain Surprise · Luxe","72 pcs|67,10 €;96 pcs|105,60 €",null,"Saumon · Salami · Kéis · réien a gekachten Ham"],["cater","Partyziffer · ± 70 pcs","Simple|70,00 € / n°;Deluxe|85,00 € / n°"],["cater","Plateau Rieslingspasteitchen","Min. 10 tranchen|2,00 € / tranche"],["cater","Canapéen · Veggi","12 pcs|24,00 €;24 pcs|40,00 €",null,"Tomate · Mozzarella · verschidde Kéiszorten · Cornichon"],["cater","Canapéen · Simple","12 pcs|28,00 €;24 pcs|46,00 €",null,"Gekachten a réien Ham · Kéis · Salami"],["cater","Canapéen · Luxe","12 pcs|30,00 €;24 pcs|49,00 €",null,"Thon · Curry · Crevette · Caviar · Foie gras · Saumon"],["cater","Tartiflette","6 pers.|23,00 €;10 pers.|28,00 €"],["cater","Geméiskuerf","10 pers.|69,00 €",null,"3 Dipps: Aioli, Cocktail a Curry"],["king","Kinnekskuchen · Frangipan","1 pers.|4,50 €;6 pers.|16,50 €;10 pers.|23,50 €","images/teilchen/galette-stoffien.webp"],["king","Kinnekskuchen · Kompott, Rhum a Rosengen","6 pers.|16,50 €;10 pers.|23,50 €"],["king","Kinnekskuchen · Nutella","6 pers.|18,00 €;10 pers.|25,00 €"],["king","Kinnekskuchen · Aerd bier","6–8 pers.|23,00 €",null,"Suggestioun"],["gift","Cadeauen & Séiss Iddien","",null,"Schockelasfiguren & séiss Kaddoen"]];
+const BBJ_HOLIDAY_GROUPS={"nik":["Kleeschen","Nikolaus","Saint-Nicolas","São Nicolau"],"sweet":["Séiss Spezialitéiten","Süße Spezialitäten","Spécialités sucrées","Especialidades doces"],"xmas":["Chrëschtdag · Taarte & Bûchen","Weihnachten · Torten & Bûches","Noël · Gâteaux & bûches","Natal · Bolos e troncos"],"nye":["Silvester / Neit Joer","Silvester / Neujahr","Saint-Sylvestre / Nouvel An","Passagem de Ano"],"ice":["Eis Glacen","Eisspezialitäten","Glaces","Gelados"],"cater":["Eisen Traiteurseck","Traiteur & Catering","Notre espace traiteur","Catering"],"king":["Kinnekskuchen 2027","Dreikönigskuchen 2027","Galettes des Rois 2027","Bolos dos Reis 2027"],"gift":["Cadeauen & Séiss Iddien","Geschenke & süße Ideen","Cadeaux & idées gourmandes","Presentes e ideias doces"]};
+const BBJ_HOLIDAY_TEXT=[["Feierdeeg 2026/2027","Eis Festdeeg-Spezialitéiten, Varianten a Präisser. Bestellt rechtzäiteg!","Ganz Auswiel & Präisser","Leschten Délai fir d’Commanden","Chrëschtdag","Silvester","Öffnungszäiten","Mir schaffen den 02.01.2027.","Elo uruffen & virbestellen","Buttik","Tour","Präis op Ufro","Weinst der Handaarbecht kënne Fotoen a Beispiller liicht variéieren.","Bestellungen och hei ofginn","Basis Vanill & 1 Goût au choix: Mocca, Aerd bier oder Framboise.","Délai eriwwer","Zoumaachen"],["Festtage 2026/2027","Unsere Festtagsspezialitäten, Varianten und Preise. Bestellen Sie rechtzeitig vor!","Alle Angebote & Preise","Letzter Bestelltermin","Weihnachten","Silvester","Sonderöffnungszeiten","Am 02.01.2027 arbeiten wir wieder.","Anrufen & vorbestellen","Filiale","Tour","Preis auf Anfrage","Aufgrund der Handarbeit können Fotos und Beispiele leicht abweichen.","Bestellungen auch hier möglich","Basis Vanille und eine Sorte nach Wahl: Mokka, Erdbeere oder Himbeere.","Bestellfrist abgelaufen","Schließen"],["Fêtes 2026/2027","Nos spécialités festives, variantes et tarifs. Commandez à temps !","Toute la sélection & tarifs","Dernier délai de commande","Noël","Saint-Sylvestre","Horaires exceptionnels","Nous travaillons le 02.01.2027.","Appeler & précommander","Boutique","Tournée","Prix sur demande","Les photos et exemples peuvent légèrement varier en raison de la fabrication artisanale.","Commandes également possibles ici","Base vanille et un parfum au choix : moka, fraise ou framboise.","Délai dépassé","Fermer"],["Festas 2026/2027","As nossas especialidades festivas, variantes e preços. Encomende a tempo!","Toda a seleção e preços","Prazo limite de encomenda","Natal","Passagem de Ano","Horários especiais","Trabalhamos no dia 02.01.2027.","Ligar e encomendar","Loja","Rota","Preço sob consulta","As fotografias e os exemplos podem variar ligeiramente devido à produção artesanal.","Encomendas também disponíveis aqui","Base de baunilha e um sabor à escolha: moca, morango ou framboesa.","Prazo terminado","Fechar"]];
+const BBJ_HOLIDAY_WORDS=[["kleng","klein","petit","pequeno"],["grouss","groß","grand","grande"],["Duebel","Doppelt","Double","Duplo"],["Schokolat","Schokolade","Chocolat","Chocolate"],["Schoko","Schoko","Chocolat","Chocolate"],["Aerd bier","Erdbeere","Fraise","Morango"],["Erdbier","Erdbeere","Fraise","Morango"],["Vanill","Vanille","Vanille","Baunilha"],["Mocca","Mokka","Moka","Moca"],["Schokela","Schokolade","Chocolat","Chocolate"],["Framboise","Himbeere","Framboise","Framboesa"],["Pistache","Pistazie","Pistache","Pistácio"],["Banane","Banane","Banane","Banana"],["Walnuss","Walnuss","Noix","Noz"],["Citron","Zitrone","Citron","Limão"],["Bottercrème","Buttercreme","Crème au beurre","Creme de manteiga"],["méi grouss Taillë op Ufro","größere Größen auf Anfrage","tailles supérieures sur demande","tamanhos maiores sob consulta"],["all Goûten","alle angebotenen Geschmacksrichtungen","tous nos parfums","todos os nossos sabores"],["Salami · Kéis · réien a gekachten Ham","Salami · Käse · roher und gekochter Schinken","Salami · fromage · jambon cru et cuit","Salame · queijo · presunto e fiambre"],["Gekachten a réien Ham · Kéis · Salami","Gekochter und roher Schinken · Käse · Salami","Jambon cuit et cru · fromage · salami","Fiambre e presunto · queijo · salame"],["verschidde Kéiszorten","verschiedene Käsesorten","divers fromages","vários queijos"],["Saumon","Lachs","Saumon","Salmão"],["Thon","Thunfisch","Thon","Atum"],["Crevette","Garnelen","Crevettes","Camarão"],["Caviar","Kaviar","Caviar","Caviar"],["3 Dipps: Aioli, Cocktail a Curry","3 Dips: Aioli, Cocktail und Curry","3 sauces : aïoli, cocktail et curry","3 molhos: aioli, cocktail e caril"],["Suggestioun","Vorschlag","Suggestion","Sugestão"],["Schockelasfiguren & séiss Kaddoen","Schokoladenfiguren & süße Geschenke","Figurines en chocolat & cadeaux gourmands","Figuras de chocolate & presentes doces"],["Min. 10 tranchen","Min. 10 Scheiben","Min. 10 tranches","Mín. 10 fatias"],["Liter Glacen","Litereis","Glaces au litre","Gelados ao litro"],["Geméiskuerf","Gemüsekorb","Panier de légumes","Cesto de legumes"],["Kompott, Rhum a Rosengen","Kompott, Rum und Rosinen","Compote, rhum et raisins secs","Compota, rum e passas"],["Kinnekskuchen","Dreikönigskuchen","Galette des Rois","Bolo dos Reis"],["Schneimännchen","Schneemann","Bonhomme de neige","Boneco de neve"],["Sylvesterschwengchen","Silvesterschweinchen","Cochon de la Saint-Sylvestre","Porquinho da Passagem de Ano"],["Sylvesterkalenner","Silvesterkalender","Calendrier du Nouvel An","Calendário de Ano Novo"],["Partyziffer","Partyziffer","Chiffre apéritif","Número de festa"],["Cadeauen & Séiss Iddien","Geschenke & süße Ideen","Cadeaux & idées gourmandes","Presentes e ideias doces"]];
+function holidayActive(now=new Date()){return now>=new Date('2026-11-30T00:00:00+01:00')&&now<new Date('2027-01-07T00:00:00+01:00')}
+function renderHoliday(lang){
+ const n=({lb:0,de:1,fr:2,pt:3})[lang]??0,t=BBJ_HOLIDAY_TEXT[n],now=new Date();
+ const local=x=>{if(!x)return '';let y=x;for(const w of [...BBJ_HOLIDAY_WORDS].sort((a,b)=>b[0].length-a[0].length)){y=y.replaceAll(w[0],w[n])}return y};
+ const deadline=(label,date,until)=>label+' · '+date+(now>=new Date(until+'T00:00:00+01:00')?' ('+t[15]+')':'');
+ const a=deadline(t[4],'17.12.2026','2026-12-18'),b=deadline(t[5],'28.12.2026','2026-12-29');
+ const map={news_badge:'🎄 '+t[0],news_title:t[0],news_intro:t[1],news_date:a,news_open:t[2],news_modal_title:t[0],news_modal_note:t[3]+': '+a+' · '+b,news_order:t[8],news_close:t[16]};
+ document.querySelectorAll('[data-news-i18n]').forEach(el=>{const k=el.dataset.newsI18n;if(map[k])el.textContent=map[k]});
+ document.getElementById('fatherCountdown').textContent=b;
+ document.getElementById('news').hidden=false;
+ document.querySelectorAll('[data-news-open]').forEach(el=>el.hidden=false);
+ document.getElementById('newsModal').setAttribute('aria-label',t[0]);
+ document.getElementById('eventImageLink').style.display='none';document.getElementById('eventDetailCard').style.display='none';
+ const catalog=document.getElementById('holidayCatalog');catalog.hidden=false;
+ const card=([group,name,variants,img,desc])=>'<article class="holiday-item">'+(img?'<img loading="lazy" src="'+img+'" alt="'+local(name)+'">':'')+'<h4>'+local(name)+'</h4>'+(desc?'<p>'+local(desc)+'</p>':'')+(group==='ice'&&name!=='Liter Glacen'?'<p>'+t[14]+'</p>':'')+(group==='nik'?'<div class="holiday-row holiday-three"><span></span><b>'+t[9]+'</b><b>'+t[10]+'</b></div>':'')+(variants?variants.split(';').map(row=>{const v=row.split('|');return '<div class="holiday-row'+(v.length===3?' holiday-three':'')+'"><span>'+local(v[0])+'</span><strong>'+(v[1]||t[11])+'</strong>'+(v.length===3?'<strong>'+v[2]+'</strong>':'')+'</div>'}).join(''):'<p>'+t[11]+'</p>')+'</article>';
+ const info='<div class="holiday-info"><strong>'+t[3]+'</strong><p>'+a+'<br>'+b+'</p><strong>'+t[6]+'</strong><p>24.12.2026 · 06:00–14:00<br>31.12.2026 · 06:00–14:00<br>'+t[7]+'</p><p><a href="tel:+35223621479">Beckerich / Tour · 23 62 14 79</a><br><a href="tel:+35226622444">Saeul · 26 62 24 44</a></p></div>';
+ catalog.innerHTML=info+'<div class="holiday-pills">'+Object.entries(BBJ_HOLIDAY_GROUPS).map(([id,labels])=>'<button type="button" class="btn light" data-holiday-jump="'+id+'">'+labels[n]+'</button>').join('')+'</div>'+Object.entries(BBJ_HOLIDAY_GROUPS).map(([id,labels])=>'<section class="holiday-category" id="holiday-'+id+'"><h3>'+labels[n]+'</h3><div class="holiday-grid">'+BBJ_HOLIDAY_ROWS.filter(r=>r[0]===id).map(card).join('')+'</div></section>').join('')+'<div class="holiday-info"><strong>'+t[13]+'</strong><p><a href="tel:+35228777554">Jils Treff · Useldeng · 28 77 75 54</a><br><a href="tel:+352399906">Epicerie beim Lydia · Eischen · 39 99 06</a><br><a href="tel:+35226917178">Epicerie beim Nicole · Bauschelt · 26 91 71 78</a></p><p>'+t[12]+'</p></div>';
+ document.querySelectorAll('[data-holiday-target]').forEach(el=>{el.hidden=false;el.textContent=t[2]});
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-holiday-target],[data-holiday-jump]');if(!target||!holidayActive())return;
+ const id=target.dataset.holidayTarget||target.dataset.holidayJump;
+ if(target.dataset.holidayTarget){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));document.getElementById('newsModal').classList.add('open');document.body.classList.add('modal-open')}
+ const dest=document.getElementById('holiday-'+id);if(dest)requestAnimationFrame(()=>dest.scrollIntoView({block:'start',behavior:'smooth'}));
+});
+
     const NEWS_EVENTS=[
       {
         id:'pappendag-2026',start:'2026-10-04T00:00:00+02:00',end:'2026-10-05T00:00:00+02:00',icon:'👔',image:'pappendag-2026-preisliste.jpg',
@@ -2733,6 +2780,9 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       return NEWS_EVENTS.find(e=>now<new Date(e.end)) || null;
     }
     function renderNews(lang){
+      if(holidayActive()){renderHoliday(lang);return}
+      document.getElementById('holidayCatalog').hidden=true;
+      document.querySelectorAll('[data-holiday-target]').forEach(el=>el.hidden=true);
       const event=currentNewsEvent(), section=document.getElementById('news');
       if(section)section.hidden=!event;
       document.querySelectorAll('[data-news-open]').forEach(el=>{if(!el.closest('#news'))el.hidden=!event});
