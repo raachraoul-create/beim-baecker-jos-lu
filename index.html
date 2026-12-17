@@ -2016,7 +2016,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       "images/eis/eis-01.webp",
       "images/eis/eis-02.webp",
       "images/eis/eis-03.webp",
-      "images/eis/eis-06.webp",
       "images/eis/eis-07.webp",
       "images/eis/eis-04.webp",
       "images/eis/eis-weihnachten-02.avif",
@@ -2036,7 +2035,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
 
         ['Beim Bäcker Jos – Glace fir matzehuelen','Duerno gëtt eis Glace propper ofgefëllt a praktesch verpaakt – prett fir matzehuelen an ze genéissen.'],
 
-        ['Eiskonfekt „Joyeux Noël“','Eng faarweg Auswiel u feinem Eiskonfekt a verschiddene Formen – flott fir ze deelen, ze verschenken oder als Dessert op enger Feier.'],
 
 
         ['Festlech Eisbûche mat Schockeladekor','Eng fein ugeriichten Eisbûche mat Schockelaelementer a saisonaler Dekoratioun – passend fir Feierdeeg a speziell Bestellungen.'],
@@ -2057,7 +2055,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
 
         ['Beim Bäcker Jos – Eis zum Mitnehmen','Unser Eis wird anschließend sauber abgefüllt und praktisch verpackt – bereit zum Mitnehmen und Genießen.'],
 
-        ['Eiskonfekt „Joyeux Noël“','Eine abwechslungsreiche Auswahl an feinem Eiskonfekt in verschiedenen Formen – ideal zum Teilen, Verschenken oder als besonderes Dessert.'],
 
 
         ['Festliche Eisbûche mit Schokoladendekor','Eine fein präsentierte Eisbûche mit Schokoladenelementen und saisonaler Dekoration – passend für Feiertage und besondere Bestellungen.'],
@@ -2078,7 +2075,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
 
         ['Beim Bäcker Jos – glace à emporter','Notre glace est ensuite conditionnée proprement et dans un format pratique, prête à emporter et à savourer.'],
 
-        ['Assortiment glacé « Joyeux Noël »','Un assortiment varié de petites créations glacées aux formes différentes – idéal à partager, offrir ou servir en dessert.'],
 
 
         ['Bûche glacée festive au décor chocolat','Une bûche glacée soigneusement présentée avec éléments en chocolat et décoration saisonnière.'],
@@ -2099,7 +2095,6 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
 
         ['Beim Bäcker Jos – gelado para levar','No final, o nosso gelado é acondicionado de forma limpa e prática, pronto para levar e saborear.'],
 
-        ['Sortido de gelados « Joyeux Noël »','Uma seleção variada de pequenas criações geladas em diferentes formas – ideal para partilhar, oferecer ou servir como sobremesa.'],
 
 
         ['Bûche gelada festiva com decoração de chocolate','Uma bûche gelada cuidadosamente apresentada com elementos de chocolate e decoração sazonal.'],
@@ -2127,7 +2122,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
     // The two original ice creations from the ice gallery are also suitable
     // for the Silvester / Neit Joer cake gallery. Keep them in both galleries.
     // Runtime indices are allocated after all earlier cake-image additions.
-    const NEW_YEAR_ICE_IMAGE_INDICES=[4,5];
+    const NEW_YEAR_ICE_IMAGE_INDICES=[4];
     const NEW_YEAR_ICE_TITLES={
       lb:[['Festlecht Eiskonfekt','Faarwegt Eiskonfekt fir e festlechen Dessert zu Silvester.'],['Festlech Eisbûche','Eisbûche mat fein ofgeflammtem Baiser a festlechem Dekor fir Silvester.']],
       de:[['Festliches Eiskonfekt','Buntes Eiskonfekt als festliches Dessert zu Silvester.'],['Festliche Eisbûche','Eisbûche mit fein abgeflammtem Baiser und festlicher Dekoration für Silvester.']],
@@ -2139,7 +2134,7 @@ if(location.hostname.toLowerCase()===BBJ_OLD_HOST && new URLSearchParams(locatio
       CAKE_IMAGES.push(ICE_IMAGES[iceIndex]);
       CAKE_GROUPS.newyear.push(cakeIndex);
       for(const lang of ['lb','de','fr','pt']){
-        CAKE_GALLERY[lang].items[cakeIndex]=NEW_YEAR_ICE_TITLES[lang][itemIndex];
+        CAKE_GALLERY[lang].items[cakeIndex]=NEW_YEAR_ICE_TITLES[lang][1];
       }
     });
 
